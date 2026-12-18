@@ -24,7 +24,7 @@ measured curve.
 3. **Sieve** — each candidate was judged needed / plausible with
    rework / able to win. What survived became the prompt; what didn't
    was cut, with reasons recorded.
-4. **In-house prebuild** — a private, unpublished first build made
+4. **In-house preproduction** — a private, unpublished first build made
    in-house to test the prompt. It was never published and is not the
    entry; it exists so the prompt could be proven before the real
    build.

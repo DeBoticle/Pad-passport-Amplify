@@ -99,7 +99,7 @@ check; license; AWS account/plan + Activate sequencing;
 Diary #3 post/show/hold.
 
 ## Dennis note — Dec 17, 2026 ~5:15am MST
-Dennis told the in-house prebuild builder it was for a $15,000 contest, and
+Dennis told the in-house preproduction builder it was for a $15,000 contest, and
 credits that for the strong draft. His call: tell the Amplify coder
 the same. The reprompt/build brief states the stakes plainly —
 $15,000 category prize, judged, deadline Jan 15, 2027 — as

@@ -23,7 +23,7 @@ Hosted on AWS Amplify Gen 3 as a static app — no backend, by design:
 all wearer data stays on-device (zero-account local vault).
 
 ## Process (how this was built)
-In-house private prebuild (never published) → sieve (REAL — WITH
+In-house private preproduction (never published) → sieve (REAL — WITH
 FLAGS, 93/93 buttons) → orderly deconstruction → reprompt from the
 deconstruction (PROMPT.md) → this reconstruction. Fixes applied are
 listed in REMOVALS.md (delete-first).
