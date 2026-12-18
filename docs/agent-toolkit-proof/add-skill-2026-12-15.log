@@ -1,0 +1,7 @@
+# Agent Toolkit proof — 2026-12-15T19:42:01+00:00
+$ aws --version
+aws-cli/2.44.0 Python/3.14.10 Linux/7.0.0-56-generic exe/x86_64.ubuntu.24
+$ aws agent-toolkit add-skill --skill-name aws-amplify
+
+aws: [ERROR]: An error occurred (ParamValidation): No supported AI coding agents found.
+exit=252

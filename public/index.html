@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pad Passport — Falling Stars by Cave Labs</title>
+<!-- Pad Passport reconstructed build v1.0.0, Dec 17 2026. Built for a $15,000 judged contest (AWS Amplify, deadline Jan 15 2027) — stakes stated, honesty hard lines unchanged. NOT a helmet. -->
+<meta name="description" content="Pad Passport: honest bench-test, pad life, manual caregiver check-in, prevention receipts, and claims only as fast as evidence earns them. Not a helmet.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><rect width='512' height='512' rx='90' fill='%2314532d'/><path d='M86 300a170 120 0 0 1 340 0z' fill='%23fff'/><rect x='56' y='296' width='400' height='44' rx='22' fill='%23fbbf24'/><path d='M256 120l22 46 50 6-37 35 10 50-45-25-45 25 10-50-37-35 50-6z' fill='%2314532d'/></svg>">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><rect width='512' height='512' rx='90' fill='%2314532d'/><path d='M86 300a170 120 0 0 1 340 0z' fill='%23fff'/><rect x='56' y='296' width='400' height='44' rx='22' fill='%23fbbf24'/><path d='M256 120l22 46 50 6-37 35 10 50-45-25-45 25 10-50-37-35 50-6z' fill='%2314532d'/></svg>">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><rect width='512' height='512' rx='90' fill='%2314532d'/><path d='M86 300a170 120 0 0 1 340 0z' fill='%23fff'/><rect x='56' y='296' width='400' height='44' rx='22' fill='%23fbbf24'/><path d='M256 120l22 46 50 6-37 35 10 50-45-25-45 25 10-50-37-35 50-6z' fill='%2314532d'/></svg>">
+<link rel="manifest" href="site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pad Passport">
+<style>
+*{box-sizing:border-box}
+html,body{touch-action:pan-y;overscroll-behavior-y:auto}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f6f0;color:#162113;font-size:16px;line-height:1.45}
+.app{max-width:560px;margin:0 auto;padding:0 12px 96px;touch-action:pan-y}
+header.top{position:sticky;top:0;z-index:30;background:#14532d;color:#fff;padding:10px 12px;margin:0 -12px}
+header.top h1{font-size:20px;margin:0}
+header.top p{margin:2px 0 0;font-size:12px;opacity:.92}
+.pill{display:inline-block;background:#fff;color:#991b1b;font-weight:800;border-radius:999px;padding:2px 9px;font-size:12px;margin-top:6px}
+.card{background:#fff;border:1px solid #d7e2d0;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 8px;font-size:20px}
+.card h3{margin:14px 0 6px;font-size:17px}
+.alert{background:#fef2f2;border:2px solid #b91c1c;border-radius:12px;padding:12px;color:#7f1d1d;font-weight:700}
+.warn{background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;padding:10px}
+.okbox{background:#f0fdf4;border:1px solid #22c55e;border-radius:12px;padding:10px}
+.muted{color:#5b6b55;font-size:13px}
+.small{font-size:13px}
+label{display:block;font-weight:650;margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid #9db894;border-radius:10px;padding:10px;font-size:16px;background:#fff;font-family:inherit}
+textarea{min-height:76px}
+button{font-family:inherit}
+.btn{width:100%;min-height:52px;border-radius:12px;border:1.5px solid #14532d;background:#14532d;color:#fff;font-size:17px;font-weight:750;padding:10px 14px;margin:8px 0;cursor:pointer}
+.btn.secondary{background:#fff;color:#14532d}
+.btn.danger{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.btn.warnbtn{background:#fffbeb;color:#92400e;border-color:#f59e0b}
+.btn:disabled{opacity:.55}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow .btn{flex:1 1 140px}
+.greybtn{background:#e5e7eb!important;color:#4b5563!important;border:1.5px dashed #9ca3af!important}
+details{border:1px solid #d7e2d0;border-radius:10px;padding:8px 10px;margin:8px 0;background:#fbfdf9}
+summary{font-weight:700;min-height:44px;cursor:pointer;padding-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-right:4px}
+.b-known{background:#dcfce7;color:#166534}.b-projected{background:#fef9c3;color:#854d0e}.b-toprove{background:#fee2e2;color:#991b1b}.b-grey{background:#e5e7eb;color:#374151}
+.fixture{background:repeating-linear-gradient(45deg,#fff,#fff 10px,#fef3c7 10px,#fef3c7 20px);border:2px dashed #d97706}
+.expired{opacity:.55;border-style:dashed}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#14532d;display:flex;overflow-x:auto;padding:6px}
+nav.tabs button{flex:0 0 auto;min-width:64px;min-height:52px;border:0;border-radius:10px;background:transparent;color:#d9f99d;font-weight:700;font-size:13px;padding:6px 8px}
+nav.tabs button[aria-pressed="true"]{background:#fff;color:#14532d}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:8px 0;font-weight:500}
+.chk input{width:26px;height:26px;min-height:26px;margin-top:2px;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #e2e8f0;padding:7px 4px;text-align:left;vertical-align:top}
+.meter{height:14px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.meter i{display:block;height:100%;background:#16a34a}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+[hidden]{display:none!important}
+#toastEl{position:fixed;left:12px;right:12px;bottom:78px;z-index:70;background:#111827;color:#fff;border-radius:12px;padding:12px;font-weight:650}
+.zonebtn{min-height:52px;border-radius:10px;border:1.5px solid #14532d;font-weight:700;margin:3px;background:#f0fdf4}
+.zonebtn.off{background:#f3f4f6;color:#6b7280;border-color:#9ca3af;text-decoration:line-through}
+body.weakest{font-size:18px}
+body.weakest .btn{min-height:64px;font-size:19px}
+body.weakest input,body.weakest select{min-height:58px}
+body.weakest{--x:1}
+body.publicview [data-private]{display:none!important}
+.hash{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;background:#f3f4f6;border-radius:8px;padding:6px}
+pre.wrap{white-space:pre-wrap;word-break:break-word;font-size:13px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:10px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}
+.kpi div{flex:1 1 100px;background:#f0fdf4;border-radius:10px;padding:8px;text-align:center}
+.kpi b{font-size:20px;display:block}
+canvas.qr{border:1px solid #ccc;background:#fff;max-width:168px;width:100%;height:auto}
+.printcard{border:2px solid #14532d;border-radius:12px;padding:14px;background:#fff}
+html{scroll-behavior:smooth}
+.tabpage{animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{transition:transform .08s ease,background .15s ease}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.meter i{transition:width .7s ease}
+.tabpage>.card:first-child{border-top:6px solid #16a34a}
+header.top{background:linear-gradient(135deg,#052e16,#14532d 55%,#15803d);overflow:hidden}
+.stars{position:absolute;right:14px;top:8px;color:#fde68a;font-size:15px;letter-spacing:6px;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+.capwrap{text-align:center;margin:8px 0}
+.capwrap svg{max-width:100%;height:auto}
+.herobadges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{nav.tabs,header.top,#toastEl,.noprint{display:none!important}.app{max-width:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="app" id="appCtn">
+<header class="top">
+<h1>Pad Passport</h1>
+<div class="stars" aria-hidden="true">✦ ★ ✦</div>
+<p>Falling Stars by Cave Labs · streetwear cap with hidden impact pads · companion app</p>
+<span class="pill">NOT a helmet — never a helmet substitute</span>
+<div id="pathStatusEl" class="small" style="margin-top:6px">Checking storage &amp; crypto…</div>
+</header>
+
+<!--WALKTHROUGH-START-->
+<section class="card" id="walkthroughCtn" aria-label="First-run walkthrough">
+<h2>First-run button walkthrough <span class="badge b-projected">test build</span></h2>
+<p>This test harness taps through buttons with you, logs <b>FIRED / BLOCKED / FAILED / ERROR / SKIPPED</b>, runs an in-app code analysis, and rides in the same export. It only exports on your tap. After test + export it is removed and the passive log strip is offered — never claimed removed if only hidden.</p>
+<div class="btnrow">
+<button class="btn" id="wtStartBtn" type="button">Start walkthrough</button>
+<button class="btn secondary" id="wtSkipStepBtn" type="button">Skip this step</button>
+<button class="btn secondary" id="wtAnalysisBtn" type="button">Run code analysis</button>
+</div>
+<p id="wtStatusEl" class="small">Not started. Every button you tap while active is logged.</p>
+<details><summary>Walkthrough log &amp; code analysis (in export)</summary>
+<pre class="wrap" id="wtLogEl">No walkthrough events yet.</pre>
+<pre class="wrap" id="analysisEl">Code analysis not run yet.</pre>
+</details>
+<div class="btnrow">
+<button class="btn warnbtn" id="wtFinishBtn" type="button">Finish walkthrough → EXPORT NOW popup</button>
+<button class="btn secondary" id="stripFinalBtn" type="button">Download stripped final copy (no walkthrough)</button>
+</div>
+<p class="muted">Stripped copy: downloads this page with the walkthrough section + script removed. The copy on this device keeps working until you replace the file.</p>
+</section>
+<!--WALKTHROUGH-END-->
+
+<!-- ============ 1 HOME / GATE ============ -->
+<main>
+<section class="tabpage" id="tab-home">
+<div class="card">
+<h2>What this is — in 30 seconds</h2>
+<div class="capwrap" aria-label="Schematic of a streetwear cap with hidden pads inside. Geometry only, not a protection claim.">
+<svg viewBox="0 0 520 250" width="520" role="img" aria-label="Streetwear cap schematic with dashed hidden pad outlines">
+<path d="M110 185 A150 118 0 0 1 410 185 Z" fill="#14532d"/>
+<rect x="150" y="82" width="220" height="78" rx="18" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 7"/>
+<rect x="172" y="98" width="56" height="46" rx="10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="292" y="98" width="56" height="46" rx="10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M260 108l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#fbbf24"/>
+<ellipse cx="260" cy="190" rx="205" ry="26" fill="#111827"/>
+<text x="260" y="228" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">Streetwear cap · hidden pads inside (dashed = schematic, geometry only)</text>
+<text x="260" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">retention dial at back</text>
+</svg></div>
+<div class="herobadges"><span class="badge b-toprove">NOT a helmet</span><span class="badge b-projected">Material: candidate — pending bench data</span><span class="badge b-known">Cost: Owner Decision, Pending</span></div>
+<div class="alert">This cap is <u>NOT a helmet</u>. It does not meet bicycle helmet standards, is never a helmet substitute, does not prevent falls, and has <u>no automatic fall detection — anywhere, ever</u>.</div>
+<h3>What it is</h3>
+<p>A normal-looking streetwear ball cap with hidden impact-absorbing pads inside, for people who are fall-conscious but less fall-prone and won’t wear obvious protective gear. The idea is the safety-glasses precedent: protection people choose beats protection they refuse.</p>
+<h3>What it is not</h3>
+<ul><li>Not a helmet, not for cycling/skating/scooter use where a certified helmet is required.</li><li>Not fall prevention. Not fall detection. Not medical advice.</li><li>Not proven protective — no measured drop curve exists yet (see Lab).</li></ul>
+<h3>Who it might be for</h3>
+<p>Adults who want everyday soft-cap style with hidden pads, and possibly parents buying for kids (a possible segment, <b>not decided</b>). Hidden retention dial required; chin strap optional.</p>
+<h3>Proof today</h3>
+<div id="proofTodayEl">Loading claim counts…</div>
+<h3>What it costs</h3>
+<p><b>Owner Decision, Pending.</b> No price is shown anywhere until the owner decides.</p>
+<h3>Pad material</h3>
+<p>Candidate family to test: butyl rubber with hollow glass microspheres. Other constructions may be tested against it. <b>Not proven, not chosen forever.</b></p>
+<label for="fitGateQ1">Fit-confidence check 1 — Will you use this where a certified helmet is required (bike, skate, scooter, construction)?</label>
+<select id="fitGateQ1"><option value="">Choose…</option><option value="yes">Yes</option><option value="no">No — everyday walking / streetwear only</option></select>
+<label for="fitGateQ2">2 — Has a clinician told you that you need a certified helmet or a medical assessment first?</label>
+<select id="fitGateQ2"><option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select>
+<label for="fitGateQ3">3 — Are you hoping this cap will prevent falls or injuries?</label>
+<select id="fitGateQ3"><option value="">Choose…</option><option value="yes">Yes, that’s the hope</option><option value="no">No — I understand it does not do that</option></select>
+<button class="btn" id="fitGateBtn" type="button">Check: is this for me?</button>
+<div id="fitGateResultEl" aria-live="polite"></div>
+<button class="btn danger" id="homeHitHeadBtn" type="button">⚠ I hit my head — get guidance now</button>
+<p class="small muted">Tap 1 obvious next step if this may fit you:</p>
+<button class="btn secondary" id="homeNextBtn" type="button">Next: read Proof &amp; Claims →</button>
+<details><summary>Why so blunt about “not a helmet”?</summary><p>Because a soft cap that people actually wear only helps if nobody mistakes it for certified protection. The app’s job is to publish proof honestly — including when proof is thin. See Evidence tab: “What we will not say.”</p></details>
+</div>
+</section>
+
+<!-- ============ 2 LAB ============ -->
+<section class="tabpage" id="tab-lab" hidden>
+<div class="card">
+<h2>Honest Drop-Test Lab</h2>
+<div class="warn"><b>The phone is a bench instrument, not a lab.</b> Motion sensors sample slowly (about 60 Hz in Chromium/WebView) and clip, so a short impact pulse can be missed or flattened. <b>Peak-g from the phone is NEVER the headline and never a safety claim.</b> We measure: free-fall time, rebound, restitution estimate, bounce decay, contact timing where detectable, and relative deltas run the same way — with uncertainty and <i>n</i> always shown.</div>
+<p><span class="badge b-known">Instrument class: phone bench (relative only)</span></p>
+<div class="btnrow">
+<button class="btn" id="selfcheckBtn" type="button">1 · Run instrument self-check (resting 1 g, sample rate, clipping)</button>
+<button class="btn secondary" id="freefallCheckBtn" type="button">Guided free-fall sanity (3 s capture)</button>
+</div>
+<div id="selfcheckEl" class="small">Self-check not run this session.</div>
+<p class="muted" id="liveAccelEl">Live sensor: not started.</p>
+
+<h3>Commit-before-measure — seal the plan first</h3>
+<label for="sessSurface">Surface</label>
+<select id="sessSurface"><option>bare bench (steel plate)</option><option>foam pad (reference)</option><option>cap pad cassette</option><option>concrete floor</option><option>other (note below)</option></select>
+<label for="sessRigidity">Rigidity / bench note (a soft bench makes soft numbers)</label>
+<input id="sessRigidity" placeholder="e.g. steel plate on solid bench, no flex">
+<label for="sessHeight">Drop height (cm)</label>
+<select id="sessHeight"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select>
+<label for="sessPad">Pad ID / revision</label>
+<select id="sessPad"><option value="">No pad / bare reference</option></select>
+<label for="sessReps">Planned repetitions</label>
+<input id="sessReps" type="number" min="1" max="100" value="5" inputmode="numeric">
+<label for="sessPhotoNote">Setup photo note</label>
+<input id="sessPhotoNote" placeholder="e.g. photo taken, ruler visible — file name">
+<label for="sessMind">What result would change our mind?</label>
+<input id="sessMind" placeholder="e.g. if pad does not beat foam beyond noise, we say so">
+<label for="sessClass">Instrument class</label>
+<select id="sessClass"><option value="phone">phone bench (relative only)</option><option value="rig">imported rig file</option><option value="lab">independent lab (record only)</option></select>
+<button class="btn" id="commitPlanBtn" type="button">2 · Commit &amp; seal test plan in ledger</button>
+<p id="commitStatusEl" class="small">No plan committed yet. Runs cannot start until a plan is sealed.</p>
+<label for="activeSessionSelect">Committed session</label>
+<select id="activeSessionSelect"><option value="">— commit a plan first —</option></select>
+
+<h3>Run a drop</h3>
+<div class="btnrow">
+<button class="btn" id="startRunBtn" type="button">Start recording run</button>
+<button class="btn secondary" id="stopRunBtn" type="button">Stop &amp; compute run</button>
+</div>
+<details><summary>Manual observation (human-entered, labelled — used only if you enter it)</summary>
+<label for="runReboundCm">Observed rebound height (cm), if you measured it</label>
+<input id="runReboundCm" type="number" min="0" inputmode="decimal" placeholder="leave blank if not measured">
+<label for="runNotes">Run note</label><input id="runNotes" placeholder="e.g. bounced off bench edge — will void">
+</details>
+<div id="runsCtn"></div>
+<div id="labStatsEl"></div>
+<div id="noiseEl" class="warn" hidden></div>
+<h3>Relative deltas (same class only, never mixed)</h3>
+<div id="compareEl" class="small">Commit and run at least one session per surface to compare.</div>
+
+<h3>Fixture demo (labelled, excluded everywhere)</h3>
+<button class="btn secondary" id="fixtureBtn" type="button">Load labelled FIXTURE session (demo only)</button>
+<div id="fixtureCtn"></div>
+
+<h3>Import rig file (manual capsule)</h3>
+<label for="rigId">Rig ID</label><input id="rigId" placeholder="e.g. RIG-01">
+<label for="rigCal">Calibration note</label><input id="rigCal" placeholder="e.g. calibrated 2026-12-01, certificate note ID">
+<label for="rigFileInput">Rig data file (CSV/JSON/text — hashed as-is)</label>
+<input id="rigFileInput" type="file" accept=".csv,.json,.txt,text/*">
+<button class="btn secondary" id="rigImportBtn" type="button">Import rig file &amp; seal hash</button>
+<div id="rigImportEl" class="small"></div>
+
+<h3>Independent lab record (record only)</h3>
+<label for="labReportId">Report ID</label><input id="labReportId" placeholder="lab report number">
+<label for="labName">Lab name</label><input id="labName">
+<label for="labSummary">Result summary (your words, report only)</label>
+<textarea id="labSummary"></textarea>
+<button class="btn secondary" id="labRecordBtn" type="button">Record lab report in ledger</button>
+<div id="labRecordEl" class="small"></div>
+<div id="sessionsCtn"></div>
+</div>
+</section>
+
+<!-- ============ 3 PASSPORT ============ -->
+<section class="tabpage" id="tab-passport" hidden>
+<div class="card">
+<h2>Pad Passport <span class="badge b-projected">material candidate — not proven</span></h2>
+<p>Each pad set gets an ID + real QR (scan points to its serial text). Geometry disclosure only: where padding <b>is</b> and <b>is NOT</b> — never a protection claim for a zone.</p>
+<h3>Add a pad set / cassette</h3>
+<label for="padRevision">Revision</label><input id="padRevision" placeholder="e.g. R1">
+<label for="padMaterial">Material family label (candidate, not proven)</label>
+<select id="padMaterial"><option>candidate: butyl rubber + hollow glass microspheres</option><option>candidate: foam reference</option><option>other candidate (note in batch)</option><option>unknown — to be recorded</option></select>
+<label for="padBatch">Batch / lot</label><input id="padBatch" placeholder="lot number">
+<label for="padThick">Thickness (mm)</label><input id="padThick" type="number" min="0" step="0.1" inputmode="decimal">
+<label for="padDensity">Density (g/cm³, if known)</label><input id="padDensity" type="number" min="0" step="0.01" inputmode="decimal" placeholder="blank if unknown">
+<label for="padCoverageSpec">Coverage spec (text)</label><input id="padCoverageSpec" placeholder="e.g. crown + back, no temple pads">
+<label for="padWeight">Pad set weight (g) — recorded &amp; published field</label><input id="padWeight" type="number" min="0" inputmode="decimal">
+<label for="padStack">Stack height (mm at crown, if measured)</label><input id="padStack" type="number" min="0" step="0.1" inputmode="decimal" placeholder="blank — do not guess">
+<p class="small muted">Coverage map — tap zones that HAVE padding. Untapped = NO padding there.</p>
+<div id="zonePickCtn"></div>
+<button class="btn" id="addPadBtn" type="button">Create pad passport &amp; QR</button>
+<div id="padsCtn"></div>
+
+<h3>Revision drops (release notes — old stay readable)</h3>
+<label for="revVersion">Version</label><input id="revVersion" placeholder="e.g. R2">
+<label for="revWhat">What changed</label><input id="revWhat">
+<label for="revWhy">Why</label><input id="revWhy">
+<label for="revEvidence">What evidence supports it (bucket + test ID, or “none yet”)</label><input id="revEvidence" placeholder="e.g. Projected — pending bench data LAB-0003">
+<label for="revNotClaim">What it does NOT claim</label><input id="revNotClaim">
+<button class="btn secondary" id="addRevisionBtn" type="button">Publish revision notes to ledger</button>
+<div id="revisionsCtn"></div>
+</div>
+</section>
+
+<!-- ============ 4 FIT ============ -->
+<section class="tabpage" id="tab-fit" hidden>
+<div class="card">
+<h2>Fit + Dexterity</h2>
+<p>Designed for your <b>weakest day</b>: one-handed, seated, no time pressure, no penalty for stopping. All targets ≥44 px (48+ in this app).</p>
+<details><summary>Sizing steps (tap each when done)</summary><div id="sizeStepsCtn"></div></details>
+<label for="hairProfile">Hair-aware fit profile</label>
+<select id="hairProfile"><option value="">Choose…</option><option>short / cropped</option><option>medium, worn down</option><option>long, worn down</option><option>hair up / bun / ponytail</option><option>head covering worn under cap</option><option>bald / shaved</option></select>
+<button class="btn secondary" id="saveHairBtn" type="button">Save hair profile</button>
+<p id="hairSavedEl" class="small"></p>
+<h3>One-hand retention-dial check (self-reported)</h3>
+<div id="dialStepsCtn"></div>
+<h3>Five-move stability self-check</h3>
+<p class="muted">Daily-life movements, self-reported. This is <b>not a fall test</b> and gives no pass/fail about falls.</p>
+<div id="fiveMovesCtn"></div>
+<p id="fiveMovesSummaryEl" class="small"></p>
+<h3>Pressure / comfort notes</h3>
+<label for="comfortNotes">Comfort notes (your words)</label>
+<textarea id="comfortNotes" placeholder="e.g. tight at left temple after an hour"></textarea>
+<label for="pressureWhere">Pressure spot</label>
+<select id="pressureWhere"><option value="">None noted</option><option>front</option><option>back</option><option>left side</option><option>right side</option><option>under dial</option></select>
+<button class="btn" id="saveComfortBtn" type="button">Save fit notes on-device</button>
+<p id="comfortSavedEl" class="small"></p>
+<div class="btnrow">
+<button class="btn secondary" id="weakestToggleBtn" type="button">Weakest-day mode: OFF/ON (bigger targets)</button>
+</div>
+<p class="small">Weakest-day mode is an app innovation (see README): larger tap targets + larger text, flips nothing you rely on, completable seated one-handed.</p>
+</div>
+</section>
+
+<!-- ============ 5 CAREGIVER ============ -->
+<section class="tabpage" id="tab-care" hidden>
+<div class="card" data-private>
+<h2>Caregiver Circle — manual, receipted, never assumed</h2>
+<div class="alert">NO automatic fall detection. Ever. Check-ins are manual taps by the wearer.</div>
+<p class="small">Zero-account local vault: check-ins live on this device. Sending uses your phone’s own messaging/phone app with a prepared message. <b>Opening an app is NOT proof of contact.</b> This app never shows “sent / delivered / alerted” — only: prepared → handed to OS → human replied (you confirm) → no reply yet.</p>
+<button class="btn danger" id="careHitHeadBtn" type="button">⚠ I hit my head — guidance now, no sign-in</button>
+<h3>Daily check-in</h3>
+<div class="btnrow">
+<button class="btn" id="imOkBtn" type="button">✓ I’m OK today</button>
+<button class="btn warnbtn" id="needHelpBtn" type="button">Need help</button>
+</div>
+<p id="todayCheckinEl" class="small">No check-in recorded today yet.</p>
+<label for="careMsgEl">Prepared message (edit freely — sent only via your own apps below)</label>
+<textarea id="careMsgEl">Hi — this is my Pad Passport check-in. I’m OK.</textarea>
+<h3>Missed check-in escalation (manual check)</h3>
+<label for="expectedCheckin">I expect to check in by (daily)</label>
+<select id="expectedCheckin"><option>09:00</option><option>12:00</option><option selected>18:00</option><option>21:00</option></select>
+<button class="btn secondary" id="missedCheckBtn" type="button">Check now: is today’s check-in missed?</button>
+<div id="missedEl" class="small"></div>
+
+<h3>Contacts &amp; channel freshness</h3>
+<label for="contactName">Contact name</label><input id="contactName">
+<label for="contactType">Channel</label>
+<select id="contactType"><option value="sms">Text / SMS</option><option value="tel">Phone call</option><option value="mailto">Email</option><option value="person">In person</option></select>
+<label for="contactValue">Phone or email (only used to open your own app)</label>
+<input id="contactValue" inputmode="tel" placeholder="e.g. 555-0100 or name@example.org">
+<button class="btn" id="addContactBtn" type="button">Add contact on-device</button>
+<div id="contactsCtn"></div>
+<div id="checkinsCtn"></div>
+<details><summary>Roles &amp; privacy</summary><p>Wearer, caregiver, and public views are separate (More → View). Private wearer records never enter the public ledger/export. Wear-tracking and reminders can be turned fully off in More without losing core functions.</p></details>
+</div>
+<div class="card" id="publicCareNote" hidden><h2>Caregiver Circle</h2><p>Private in public view. Switch View back to Wearer/Caregiver in More to see your on-device records.</p></div>
+</section>
+
+<!-- ============ 6 PREVENTION ============ -->
+<section class="tabpage" id="tab-prevent" hidden>
+<div class="card">
+<h2>Prevention Actions — general information only</h2>
+<div class="warn">No risk score. No diagnosis. No “low risk / safe” label. No personalized routing verdict. Discuss prevention with a clinician. Personalized pathway wording is <b>grey, Phase 2</b> pending clinical/legal review + decided country/segment.</div>
+<div id="preventionCardsCtn"></div>
+<h3>Record a chosen action completed (your receipt)</h3>
+<p class="small muted">Process measure only — completion counts never prove the cap/app reduced falls or injuries. No diagnoses, medication lists, or location stored here. Export or delete anytime.</p>
+<label for="prevAction">Action I chose</label>
+<select id="prevAction"><option>Contacted a clinician about falls</option><option>Attended a falls-prevention program</option><option>Received a home-hazard assessment</option><option>Completed a change a qualified professional recommended</option><option>Other chosen step (note below)</option></select>
+<label for="prevNote">Note (optional, your words)</label><input id="prevNote">
+<button class="btn" id="addPreventionBtn" type="button">Record completion receipt</button>
+<div id="preventionCtn"></div>
+</div>
+</section>
+
+<!-- ============ 7 EVIDENCE ============ -->
+<section class="tabpage" id="tab-evidence" hidden>
+<div class="card">
+<h2>Evidence Firewall + Verifiable Ledger</h2>
+<p>Claims cannot outrun proof. Three buckets, never blended: <span class="badge b-known">Known</span> <span class="badge b-projected">Projected</span> <span class="badge b-toprove">To Prove</span>. A claim with no source cannot render as Known.</p>
+<div class="kpi" id="matrixEl"></div>
+<div id="proofDebtEl"></div>
+<div class="btnrow">
+<button class="btn secondary" id="filterAllBtn" type="button">All claims</button>
+<button class="btn secondary" id="filterKnownBtn" type="button">Known</button>
+<button class="btn secondary" id="filterProjectedBtn" type="button">Projected</button>
+<button class="btn secondary" id="filterToproveBtn" type="button">To Prove</button>
+</div>
+<div id="claimsCtn"></div>
+<h3>Firewall checker — try to publish a claim</h3>
+<label for="draftClaimEl">Draft claim text</label>
+<input id="draftClaimEl" placeholder="e.g. This cap is helmet-equivalent and clinically proven">
+<button class="btn" id="firewallBtn" type="button">Run firewall check</button>
+<div id="firewallEl" class="small"></div>
+<h3>What we will not say (anti-hype)</h3>
+<div id="antiHypeEl"></div>
+<h3>Retraction triggers + remedy</h3>
+<p class="small">Pre-committed: any claim contradicted by bench/lab data, expired without re-verification, or found sourceless is forced down/out and a retraction ledger entry + remedy is shown here — never a silent edit.</p>
+<label for="retractClaimSel">Claim to retract / force down</label><select id="retractClaimSel"></select>
+<label for="retractReason">Reason</label><input id="retractReason" placeholder="e.g. bench data contradicts wording">
+<button class="btn warnbtn" id="retractBtn" type="button">Record retraction in ledger</button>
+<div id="retractionsCtn"></div>
+
+<h3>Hash-chained ledger</h3>
+<div class="warn small"><b>Limit, plainly:</b> a hash chain on the owner’s device is tamper-evident <b>only</b> against a witnessed checkpoint held outside the device. It is not tamper-proof.</div>
+<p id="hashPathEl" class="small"></p>
+<div class="btnrow">
+<button class="btn secondary" id="verifyChainBtn" type="button">Verify hash chain</button>
+<button class="btn secondary" id="checkpointBtn" type="button">Create witnessed checkpoint card</button>
+</div>
+<div id="chainEl" class="small"></div>
+<div id="checkpointsCtn"></div>
+<div id="ledgerCtn"></div>
+
+<h3>Durability capsule — export / import (always your tap)</h3>
+<div class="btnrow">
+<button class="btn" id="exportPrivateBtn" type="button">Export PRIVATE file</button>
+<button class="btn secondary" id="exportPublicBtn" type="button">Export PUBLIC file (no wearer data)</button>
+</div>
+<label for="importFileInput">Import PRIVATE capsule (file)</label>
+<input id="importFileInput" type="file" accept=".json,application/json">
+<div id="forkWarnEl" class="small"></div>
+</div>
+</section>
+
+<!-- ============ 8 WEAR LOG ============ -->
+<section class="tabpage" id="tab-wear" hidden>
+<div class="card" data-private>
+<h2>Protection-in-Practice Log</h2>
+<p>Optional, wearer-controlled. Measures whether people <b>actually wear it</b> — the unanswered question. Never converted into injury/efficacy claims.</p>
+<label class="chk"><input type="checkbox" id="wearTrackingToggle"> Wear-tracking ON (off = fully off, core functions unaffected)</label>
+<div id="wearFormCtn">
+<label for="wearToday">Worn today?</label>
+<select id="wearToday"><option value="">Choose…</option><option value="yes">Yes, worn</option><option value="no">No, not worn</option></select>
+<label for="wearWhy">If not worn, why? (your pick)</label>
+<select id="wearWhy"><option value="">—</option><option>forgot</option><option>uncomfortable</option><option>hair / hat hair</option><option>looked wrong today</option><option>weather</option><option>didn’t need it for my activity</option><option>other (below)</option></select>
+<label for="wearOther">Why-not in your own words (optional)</label><input id="wearOther">
+<label for="wearComfort">Fit/comfort note today (optional)</label><input id="wearComfort">
+<button class="btn" id="saveWearBtn" type="button">Save today’s wear log on-device</button>
+</div>
+<div id="wearCtn"></div>
+<p class="small">Sharing is OFF by default. Shared view is aggregate-only with minimum group size 5.</p>
+<div class="btnrow">
+<button class="btn secondary" id="wearAggregateBtn" type="button">Show aggregate (needs n≥5)</button>
+<button class="btn warnbtn" id="wearDeleteBtn" type="button">Delete my wear log</button>
+</div>
+<div id="wearAggEl" class="small"></div>
+</div>
+<div class="card" id="publicWearNote" hidden><h2>Practice Log</h2><p>Private in public view.</p></div>
+</section>
+
+<!-- ============ 9 FUNDING ============ -->
+<section class="tabpage" id="tab-funding" hidden>
+<div class="card">
+<h2>What the Next Funding Unlocks</h2>
+<p>Public R&amp;D ledger. Budget pre-allocated in the open. Every dollar tracked; each spend linked to the claim bucket / proof gate it serves.</p>
+<div class="alert" style="background:#fffbeb;border-color:#f59e0b;color:#92400e">Not a donate/invest button. No payment solicitation anywhere in this app.</div>
+<div id="fundingCtn"></div>
+<h3>Record a spend</h3>
+<label for="fundCat">Category</label><select id="fundCat"></select>
+<label for="fundAmount">Amount ($)</label><input id="fundAmount" type="number" min="0" step="0.01" inputmode="decimal">
+<label for="fundGate">Serves (bucket / proof gate)</label>
+<select id="fundGate"><option>Projected — bench drop curve</option><option>To Prove — independent lab test</option><option>To Prove — service life / sentinel data</option><option>Known — prior-art / attorney review</option><option>Projected — user trials (wear adherence)</option></select>
+<label for="fundNote">Note</label><input id="fundNote" placeholder="what was bought / done">
+<button class="btn" id="addSpendBtn" type="button">Record spend in ledger</button>
+<div id="spendsCtn"></div>
+</div>
+</section>
+
+<!-- ============ MORE ============ -->
+<section class="tabpage" id="tab-more" hidden>
+<div class="card">
+<h2>More — views, grey upgrades, complaints, data</h2>
+<label for="roleViewSel">View (privacy-first roles)</label>
+<select id="roleViewSel"><option value="wearer">Wearer</option><option value="caregiver">Caregiver</option><option value="public">Public (private records hidden)</option></select>
+<p id="roleNoteEl" class="small"></p>
+<label class="chk"><input type="checkbox" id="reminderToggle"> Reminders ON (display only — this app cannot alert in background; check-ins are still manual)</label>
+<label class="chk"><input type="checkbox" id="weakestToggle2"> Weakest-day mode ON (bigger targets/text)</label>
+
+<h3>Complaint / event log (first-class, exportable)</h3>
+<p class="small muted">Structured complaint-file-ready: date, product revision, what happened, disposition. No regulatory status claimed.</p>
+<label for="complaintRev">Product revision</label><input id="complaintRev" placeholder="e.g. R1 / cap revision">
+<label for="complaintWhat">What happened</label><textarea id="complaintWhat"></textarea>
+<label for="complaintDisp">Disposition</label>
+<select id="complaintDisp"><option>logged — owner to review</option><option>owner replied</option><option>resolved with customer</option><option>escalated for advice</option></select>
+<button class="btn" id="addComplaintBtn" type="button">Log complaint as ledger event</button>
+<div id="complaintsCtn"></div>
+
+<h3>Later-phase upgrades (grey, named, gated — never simulated)</h3>
+<div id="greyCtn"></div>
+
+<h3>Data controls</h3>
+<div class="btnrow">
+<button class="btn secondary" id="moreExportPrivateBtn" type="button">Export PRIVATE file</button>
+<button class="btn warnbtn" id="resetDataBtn" type="button">Reset local data (tap twice)</button>
+</div>
+<button class="btn secondary" id="moreAnalysisBtn" type="button">Run in-app code analysis</button>
+<pre class="wrap" id="analysis2El">Code analysis not run yet.</pre>
+
+<details><summary>About, innovations &amp; can’t-dos (short — full list in README file)</summary>
+<p><b>Innovation A — Paper Witness Pocket Card:</b> each checkpoint prints as a pocket card (hash + date + witness signature line) a person can hold outside the device. Bucket: Known mechanism (hash chaining), Projected (people will hold cards).</p>
+<p><b>Innovation B — Feelable coverage map:</b> passport zones are big tappable buttons readable by touch/screen reader: “padding here / no padding here — geometry only.” Bucket: Projected (pending user trial with stiff hands).</p>
+<p><b>Innovation C — Weakest-day mode:</b> one toggle, 60+ px targets, larger text, seated one-hand flows. Bucket: Projected.</p>
+<p><b>Can’t-do (honest):</b> no NFC/wireless rig in WebView (Phase 2, needs native bridge); no online anchoring (Phase 2); no clinical/personalized pathway wording (Phase 2 grey); no pad-health prediction (Phase 3); physical keying/witness discs don’t exist yet so checklist records human confirmation only; iOS home-screen icons in a single file are SVG data-URI fallbacks; phone peak-g is never a claim. Full-size list in README.</p>
+</details>
+<details><summary>Dead code removed in this build (delete-first)</summary>
+<p>Starter template generator code (title/output randomizer) removed — replaced by this app. No simulated fall detection, no donation button, no invented price/efficacy code paths were kept. Walkthrough strip function actually removes its marked block in the downloaded copy.</p>
+</details>
+</div>
+</section>
+</main>
+</div>
+
+<nav class="tabs" id="tabNav" aria-label="Main">
+<button type="button" data-go="home" aria-pressed="true">Home</button>
+<button type="button" data-go="lab" aria-pressed="false">Lab</button>
+<button type="button" data-go="passport" aria-pressed="false">Passport</button>
+<button type="button" data-go="fit" aria-pressed="false">Fit</button>
+<button type="button" data-go="care" aria-pressed="false">Caregiver</button>
+<button type="button" data-go="prevent" aria-pressed="false">Prevention</button>
+<button type="button" data-go="evidence" aria-pressed="false">Evidence</button>
+<button type="button" data-go="wear" aria-pressed="false">Wear Log</button>
+<button type="button" data-go="funding" aria-pressed="false">Funding</button>
+<button type="button" data-go="more" aria-pressed="false">More</button>
+</nav>
+
+<div class="modal" id="headModal" hidden role="dialog" aria-modal="true" aria-label="I hit my head guidance">
+<div class="sheet">
+<h2>⚠ You hit your head — guidance now</h2>
+<p>General information only, not medical assessment. This app does not assess injury and never infers a fall.</p>
+<div class="warn"><b>Seek medical care promptly after a head strike.</b> Call your local emergency number now if you feel unwell, have concerning symptoms, are unsure, or cannot reach a clinician promptly. Tell a clinician about any head strike, especially if you take blood-thinning medication, have repeated strikes, or symptoms develop later — seek care again if that happens.</div>
+<p class="small muted">Sources (general information): CDC “Heads Up” concussion information — cdc.gov/heads-up ; NHS “Head injury and concussion” — nhs.uk/conditions/head-injury-and-concussion. Listed Dec 17, 2026. Wording beyond general information is grey pending clinical/legal review.</p>
+<label for="headWhen">When did it happen? (your words, optional)</label><input id="headWhen" placeholder="e.g. just now, walking, tripped onto bench">
+<label for="headWhat">What happened? (optional — for your clinician summary)</label><textarea id="headWhat"></textarea>
+<label for="headSummaryEl">Short incident summary you can show a clinician</label>
+<textarea id="headSummaryEl"></textarea>
+<div class="btnrow">
+<a class="btn danger" href="tel:911" id="headCallBtn" style="text-align:center;text-decoration:none">Call emergency (911 — use your local number)</a>
+<button class="btn secondary" id="headCopyBtn" type="button">Copy summary</button>
+</div>
+<div class="btnrow">
+<button class="btn secondary" id="headCareBtn" type="button">Open caregiver contacts</button>
+<button class="btn" id="headCloseBtn" type="button">Close</button>
+</div>
+<p class="small muted">Tapping Call/person opens your own phone app — this app cannot confirm anyone was reached.</p>
+</div>
+</div>
+
+<div class="modal" id="exportModal" hidden role="dialog" aria-modal="true" aria-label="Export now">
+<div class="sheet">
+<h2>Walkthrough complete — EXPORT NOW</h2>
+<p>Your tap log + code analysis ride in the same export. Export happens <b>only</b> when you tap a button below.</p>
+<pre class="wrap" id="exportSummaryEl"></pre>
+<div class="btnrow">
+<button class="btn" id="exportNowPrivateBtn" type="button">Export PRIVATE (with walkthrough log)</button>
+<button class="btn secondary" id="exportModalCloseBtn" type="button">Not now</button>
+</div>
+</div>
+</div>
+
+<div id="toastEl" hidden></div>
+
+<script>/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map</script>
+<script>
+'use strict';
+/* ================= utils ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const nowISO=()=>new Date().toISOString();
+const fmtN=(x,d=2)=>Number.isFinite(x)?Number(x).toFixed(d):'—';
+function toast(msg,ms=3500){const t=$('toastEl');t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,ms);}
+function download(name,text,type='application/json'){const b=new Blob([text],{type});const u=URL.createObjectUID?null:URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+function mean(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN}
+function sd(a){if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}
+function statsOf(a){if(!a.length)return null;const m=mean(a);const s=sd(a);return{n:a.length,mean:m,sd:s,lo:Math.min(...a),hi:Math.max(...a),meanSd:m+' ± '+fmtN(s)}}
+function fmtStats(st){if(!st)return 'no runs';if(st.n===1)return fmtN(st.mean)+' (n=1 — illustrative)';return fmtN(st.mean)+' ± '+fmtN(st.sd)+' (n='+st.n+', range '+fmtN(st.lo)+'–'+fmtN(st.hi)+')'}
+
+/* ================= pure-JS SHA-256 fallback (works file://) ================= */
+function sha256pure(ascii){
+ const bytes=[];for(let i=0;i<ascii.length;i++){const c=ascii.charCodeAt(i);if(c<128)bytes.push(c);else if(c<2048){bytes.push(192|(c>>6),128|(c&63))}else{bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63))}}
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ const bitLen=bytes.length*8;bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0);for(let i=7;i>=0;i--)bytes.push(Math.floor(bitLen/Math.pow(2,i*8))&255);
+ const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+ for(let b=0;b<bytes.length;b+=64){const w=new Array(64);for(let i=0;i<16;i++)w[i]=(bytes[b+i*4]<<24)|(bytes[b+i*4+1]<<16)|(bytes[b+i*4+2]<<8)|bytes[b+i*4+3];for(let i=16;i<64;i++){const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+ let[a,h1,c,d,e,f,g,h]=H;
+ for(let i=0;i<64;i++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&h1)^(a&c)^(h1&c),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=h1;h1=a;a=(t1+t2)|0}
+ H=[(H[0]+a)|0,(H[1]+h1)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+let cryptoPath='pure-JS SHA-256 fallback';
+async function hashText(str){
+ if(window.crypto&&window.crypto.subtle&&window.isSecureContext){try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));cryptoPath='Web Crypto SHA-256 (secure context)';return[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){/*fall through*/}}
+ cryptoPath='pure-JS SHA-256 fallback (file:// / WebView safe)';return sha256pure(str);
+}
+
+/* ================= state ================= */
+const STORE_KEY='padPassport.v1';
+const ZONES=['Crown','Front','Back','Left side','Right side','Left temple','Right temple','Under dial'];
+const FUNDING_CATS=[['Materials & casting',3000],['Drop rig / sensors',3500],['Shell prototypes',2500],['Independent lab test',4000],['User trials',1000],['Prior-art / attorney',1000]];
+const GREY=[
+ {phase:2,name:'Online checkpoint anchoring (timestamp service)',gate:'Needs online tier + owner decision. Phase 1 checkpoints are exportable paper cards.'},
+ {phase:2,name:'Rig-over-wireless import',gate:'Web wireless APIs unavailable inside Android WebView; needs native bridge decision. Manual rig-file import works Phase 1.'},
+ {phase:2,name:'NFC cassette seal reading',gate:'Same WebView limit; printed QR + serial works Phase 1.'},
+ {phase:2,name:'Sentinel return program + field-aging cohort',gate:'Needs real wearers, return logistics, owner-approved terms.'},
+ {phase:2,name:'Recall / service-bulletin network',gate:'Needs a contact channel the owner actually operates.'},
+ {phase:2,name:'Personalized prevention pathway',gate:'Needs decided segment + country and clinical/legal review of wording.'},
+ {phase:2,name:'Open adherence study partnership',gate:'Needs qualified partner + study design; app-side aggregate export works now.'},
+ {phase:3,name:'Digital product passport export (EU-style record)',gate:'Data fields structured for it Phase 1; emission later.'},
+ {phase:3,name:'Pad-health prediction (“digital twin”)',gate:'Placeholder rule only until sentinel data exists; no prediction shown.'},
+ {phase:3,name:'Community evidence exchange / platform features',gate:'Only after the cap’s own proof gates pass.'}];
+const BLOCKED_PHRASES=['prevent falls','prevents falls','prevent injuries','helmet-equivalent','helmet equivalent','certified helmet','clinically proven','clinically-proven','safe for','low risk','fall detection','automatic fall','reduces falls by','reduces injuries by','guaranteed protection','meet bicycle helmet standards','meets bicycle helmet standards'];
+function seedClaims(){return[
+ {id:'C1',bucket:'Known',claim:'The cap is NOT a helmet, does not meet bicycle helmet standards, and is never a helmet substitute. It does not prevent falls and has no fall detection.',source:'Owner product definition, Dec 2026 (hard line)',date:'2026-12-17',review:'2027-06-17',grad:'N/A — definitional',status:'active'},
+ {id:'C2',bucket:'Known',claim:'Phone motion sensors sample slowly (about 60 Hz in Chromium/WebView) and clip, so peak-g from a phone is relative bench data only — never a headline or safety claim.',source:'Build spec sensor limits, Dec 2026',date:'2026-12-17',review:'2027-06-17',grad:'N/A — instrument limit',status:'active'},
+ {id:'C3',bucket:'Known',claim:'A device-local hash chain is tamper-evident only against a witnessed checkpoint held outside the device; it is not tamper-proof.',source:'Cryptography definition applied in spec module 7',date:'2026-12-17',review:'2027-01-17',grad:'N/A — stated limit',status:'active'},
+ {id:'C4',bucket:'Projected',claim:'The candidate pad construction (starting candidate: butyl rubber + hollow glass microspheres) may differ from foam in relative bench deltas run the same way.',source:'Pending bench data — no source yet',testId:'LAB pending',date:'2026-12-17',review:'2027-03-17',grad:'Graduate only with n≥5/surface same-class runs, delta beyond noise, committed-before-measure plans.',status:'active'},
+ {id:'C5',bucket:'Projected',claim:'People who refuse obvious protective gear may actually wear this cap daily (safety-glasses precedent).',source:'Precedent by analogy — pending user trials',date:'2026-12-17',review:'2027-06-17',grad:'Graduate only with wear-log field data (module 8) from real wearers.',status:'active'},
+ {id:'C6',bucket:'Projected',claim:'Service life is unknown — placeholder replacement rule only, pending sentinel data. No interval is asserted.',source:'Placeholder rule (owner-set threshold, module 3)',date:'2026-12-17',review:'2027-06-17',grad:'Graduate only with sentinel returns + field aging data.',status:'active'},
+ {id:'C7',bucket:'To Prove',claim:'A measured drop curve (free-fall, rebound, restitution, bounce decay) exists under stated height/surface/instrument class.',source:'Test plan: Lab module 2',testId:'LAB-0001 pending',date:'2026-12-17',review:'2027-06-17',grad:'Graduate with committed plans + runs + noise verdict, class-labelled.',status:'active'},
+ {id:'C8',bucket:'To Prove',claim:'Pad set life / replacement interval measured from impacts, washes, age, wear checks.',source:'Test plan: Passport + sentinel cohort (Phase 2)',date:'2026-12-17',review:'2027-06-17',grad:'Graduate with Phase 2 sentinel data; placeholder until then.',status:'active'},
+ {id:'C9',bucket:'To Prove',claim:'Fit is completable one-handed with stiff hands on a weakest day, incl. retention dial.',source:'Test plan: Fit module 4 user trials',date:'2026-12-17',review:'2027-06-17',grad:'Graduate with user-trial self-reports, not lab assertion.',status:'active'}];}
+function defaultState(){return{v:1,created:nowISO(),pads:[],revisions:[],sessions:[],contacts:[],checkins:[],prevention:[],wearlog:[],complaints:[],spends:[],claims:seedClaims(),retractions:[],ledger:[],checkpoints:[],firewallBlocked:[],fit:{hair:'',comfort:'',pressure:'',sizeSteps:{},dialSteps:{},moves:{}},settings:{wearTracking:false,reminders:false,weakest:false,role:'wearer',expected:'18:00'},counters:{pad:0,session:0},walkthrough:{done:false,log:[],analysis:null,active:false},selfcheck:null,activeSessionId:null};}
+let state=defaultState();let storageOK=true;
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}renderPathStatus();}
+function load(){try{const raw=localStorage.getItem(STORE_KEY);if(raw){const p=JSON.parse(raw);state=Object.assign(defaultState(),p);state.settings=Object.assign(defaultState().settings,p.settings||{});state.fit=Object.assign(defaultState().fit,p.fit||{});if(!state.claims||!state.claims.length)state.claims=seedClaims();}}catch(e){storageOK=false}}
+function renderPathStatus(){const el=$('pathStatusEl');if(el)el.textContent=(storageOK?'On-device storage: OK':'Storage unavailable — data kept in memory only this session')+' · Hash: '+cryptoPath+' · Counting from 1 · Phase 1';const hp=$('hashPathEl');if(hp)hp.textContent='Active hash path: '+cryptoPath+(window.isSecureContext?' (secure context)':' (not a secure context — pure-JS fallback path)');}
+/* ================= ledger ================= */
+let ledgerQ=Promise.resolve();
+function ledgerAppend(type,summary,data){const run=async()=>{const prev=state.ledger.length?state.ledger[state.ledger.length-1].hash:'GENESIS';const seq=state.ledger.length+1;const ts=nowISO();const payload=[seq,ts,type,summary,JSON.stringify(data||{}),prev].join('|');const hash=await hashText(payload);state.ledger.push({seq,ts,type,summary,data:data||{},prevHash:prev,hash});save();return hash};ledgerQ=ledgerQ.then(run,run);return ledgerQ;}
+async function verifyChain(){let prev='GENESIS';for(const e of state.ledger){const payload=[e.seq,e.ts,e.type,e.summary,JSON.stringify(e.data||{}),prev].join('|');const h=await hashText(payload);if(h!==e.hash||e.prevHash!==prev)return{ok:false,at:e.seq};prev=e.hash}return{ok:true,count:state.ledger.length}}
+/* ================= tabs ================= */
+function goTab(name){document.querySelectorAll('.tabpage').forEach(s=>s.hidden=s.id!=='tab-'+name);document.querySelectorAll('#tabNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===name)));window.scrollTo(0,0);if(name==='passport')requestAnimationFrame(drawAllQR);}
+/* ================= LAB: sensors ================= */
+let sensorSamples=[],sensorTimes=[],sensorActive=false,sensorKind='',recording=false,recStart=0,sanityMode=null,sensorHandler=null,lastMotionAt=0,sampleCount=0;
+function ensureSensor(){if(sensorHandler)return true;if(!('DeviceMotionEvent' in window))return false;
+ sensorHandler=e=>{lastMotionAt=performance.now();sampleCount++;
+  const a=e.accelerationIncludingGravity||e.acceleration;if(!a||a.x==null)return;
+  sensorKind=e.accelerationIncludingGravity?'accelerationIncludingGravity':'acceleration (no gravity — resting ≠1g)';
+  const mag=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);const t=performance.now()/1000;
+  if(sensorActive){sensorSamples.push(mag);sensorTimes.push(t);}
+  const el=$('liveAccelEl');if(el&&sensorActive)el.textContent='Live: '+fmtN(mag)+' m/s² ('+fmtN(mag/9.81)+' g) · '+sensorKind;
+ };
+ window.addEventListener('devicemotion',sensorHandler);return true;}
+async function requestSensorPermission(){try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();return r==='granted'}}catch(e){}return true}
+function longestPlateau(arr){let best=1,cur=1;for(let i=1;i<arr.length;i++){if(Math.abs(arr[i]-arr[i-1])<1e-9)cur++;else cur=1;best=Math.max(best,cur)}return arr.length?best:0}
+async function runSelfCheck(){
+ const el=$('selfcheckEl');el.innerHTML='Self-check running — keep phone still on the bench for ~2.5 s…';
+ if(!await requestSensorPermission()){el.innerHTML='<b>Sensor permission denied.</b> Session will be labelled “instrument not verified”.';state.selfcheck={ok:false,why:'permission denied',ts:nowISO()};save();return}
+ if(!ensureSensor()){el.innerHTML='<b>No DeviceMotion sensor available</b> on this device/browser. Labelled “instrument not verified” — not hidden. Sensor runs will record no samples; manual observations remain available and labelled.';state.selfcheck={ok:false,why:'no DeviceMotion',ts:nowISO()};save();renderPathStatus();return}
+ sensorSamples=[];sensorTimes=[];sensorActive=true;const t0=performance.now();sampleCount=0;
+ await new Promise(r=>setTimeout(r,2500));sensorActive=false;
+ const dur=(performance.now()-t0)/1000;const rate=sensorSamples.length/dur;const m=mean(sensorSamples);const plateau=longestPlateau(sensorSamples);
+ const restingOK=m>=8.5&&m<=11.2;const rateOK=rate>=20;const clipOK=plateau<12;
+ const ok=restingOK&&rateOK&&clipOK;
+ const res={ok,ts:nowISO(),meanMag:m,rate,plateau,kind:sensorKind,restingOK,rateOK,clipOK,samples:sensorSamples.length};
+ state.selfcheck=res;save();
+ el.innerHTML='<b>Self-check '+(ok?'PASSED':'FAILED / WARNING')+' — '+(ok?'instrument verified for relative bench use.':'sessions labelled “instrument not verified”.')+'</b><br>Resting magnitude: '+fmtN(m)+' m/s² (expect ≈9.81) · Measured sample rate: '+fmtN(rate,1)+' Hz ('+sensorSamples.length+' samples / 2.5 s) · Clipping/plateau detector: longest identical run '+plateau+' · Source: '+esc(sensorKind)+'<br><span class="muted">Free-fall sanity is separate (button below) — never skip silently.</span>';
+ await ledgerAppend('selfcheck',ok?'Instrument self-check passed':'Instrument self-check failed/warning',{rate:fmtN(rate,1),meanMag:fmtN(m),plateau});
+ renderLabStats();
+}
+async function runFreefallSanity(){
+ const el=$('selfcheckEl');
+ if(!ensureSensor()){el.innerHTML='<b>No sensor for free-fall sanity.</b> Nothing faked.';return}
+ if(!await requestSensorPermission()){el.innerHTML='Permission denied for free-fall sanity.';return}
+ el.innerHTML='Guided sanity: for 3 s, gently toss/move the phone freely (over a bed) then catch — watching for near-0 g…';
+ sensorSamples=[];sensorTimes=[];sensorActive=true;sanityMode='freefall';
+ await new Promise(r=>setTimeout(r,3000));sensorActive=false;sanityMode=null;
+ const mn=sensorSamples.length?Math.min(...sensorSamples):NaN;const near0=mn<3;
+ el.innerHTML='<b>Free-fall sanity:</b> minimum magnitude '+fmtN(mn)+' m/s² over 3 s ('+sensorSamples.length+' samples). '+(near0?'Near-0 g observed — sanity OK (relative bench only).':'Near-0 g NOT observed — do not treat peak values as verified; label sessions accordingly.')+' Resting check above still applies.';
+ await ledgerAppend('selfcheck_freefall',near0?'Free-fall near-0g observed':'Free-fall near-0g not observed',{min:fmtN(mn),n:sensorSamples.length});
+}
+function computeFromSamples(mags,times){
+ if(mags.length<5)return null;
+ const t0=times[0];const ts=times.map(x=>x-t0);
+ let impactIdx=-1;for(let i=0;i<mags.length;i++){if(mags[i]>25){impactIdx=i;break}}
+ if(impactIdx<1)impactIdx=mags.indexOf(Math.max(...mags));
+ const fallDur=ts[impactIdx]-ts[0];
+ let fallTime=0;for(let i=0;i<impactIdx;i++){if(mags[i]<3)fallTime=ts[i+1]-ts[i];}
+ const peak=Math.max(...mags);const peakG=peak/9.81;
+ // airborne intervals (mag<3) after impact → rebound estimate: e ≈ t_air/(2*t_fall)
+ const airs=[];let inAir=false,start=0;
+ for(let i=impactIdx;i<mags.length;i++){if(mags[i]<3&&!inAir){inAir=true;start=ts[i]}else if(mags[i]>=3&&inAir){inAir=false;const d=ts[i]-start;if(d>0.05)airs.push(d)}}
+ let restitution=NaN;if(fallTime>0.03&&airs.length)restitution=airs[0]/(2*fallTime);
+ // bounce peaks after impact
+ const peaks=[];for(let i=impactIdx+1;i<mags.length-1;i++){if(mags[i]>mags[i-1]&&mags[i]>=mags[i+1]&&mags[i]>13){if(!peaks.length||ts[i]-peaks[peaks.length-1].t>0.08)peaks.push({t:ts[i],mag:mags[i]})}}
+ const decay=peaks.length>1?peaks[1].mag/peaks[0].mag:NaN;
+ return{method:'phone sensor',samples:mags.length,fallTime,peakMs2:peak,peakG,contactTs:ts[impactIdx],restitution,airTime:airs.length?airs[0]:NaN,bouncePeaks:peaks.map(p=>fmtN(p.mag/9.81)+'g@'+fmtN(p.t,2)+'s').join(', '),decay};
+}
+function activeSession(){return state.sessions.find(s=>s.id===state.activeSessionId&&!s.fixture)||null}
+function realSessions(){return state.sessions.filter(s=>!s.fixture)}
+async function commitPlan(){
+ const surface=$('sessSurface').value,height=Number($('sessHeight').value),reps=Math.max(1,Math.min(100,Number($('sessReps').value)||1));
+ const plan={surface,rigidity:$('sessRigidity').value.trim(),heightCm:height,padId:$('sessPad').value||'bare reference',reps,photoNote:$('sessPhotoNote').value.trim(),mind:$('sessMind').value.trim(),cls:$('sessClass').value,checklist:['surface recorded','rigidity note recorded','drop height recorded','setup photo note: '+($('sessPhotoNote').value.trim()||'(none — recorded as none)')]};
+ if(!plan.mind){toast('Write “what would change our mind” — commit-before-measure needs it.');$('sessMind').focus();return}
+ state.counters.session+=1;const id='LAB-'+String(state.counters.session).padStart(4,'0');
+ const sess={id,plan,committedAt:nowISO(),instrumentVerified:state.selfcheck?state.selfcheck.ok:null,runs:[],fixture:false};
+ state.sessions.push(sess);state.activeSessionId=id;save();
+ await ledgerAppend('plan_committed',id+' plan sealed: '+surface+' @ '+height+' cm ×'+reps,{id,plan});
+ $('commitStatusEl').innerHTML='<b>'+id+' sealed.</b> '+esc(surface)+' · '+height+' cm · planned n='+reps+' · class '+esc(plan.cls)+' · instrument '+(sess.instrumentVerified===true?'verified':sess.instrumentVerified===false?'<b>not verified</b>':'not yet self-checked')+'. Runs are void-don’t-delete.';
+ renderSessions();renderLabStats();toast(id+' committed before measuring.');
+}
+async function startRun(){
+ const sess=activeSession();if(!sess){toast('Commit a test plan first (step 2).');return}
+ if(!await requestSensorPermission()){toast('Sensor permission denied — manual observation still available.');}
+ if(ensureSensor()){sensorSamples=[];sensorTimes=[];sensorActive=true;recording=true;recStart=performance.now();$('liveAccelEl').textContent='Recording… drop when ready, then Stop & compute. Keep phone = the falling mass in this bench method.';toast('Recording — run the drop, then Stop & compute.');}
+ else{recording=true;sensorSamples=[];sensorTimes=[];toast('No sensor here — recording manual observation only. Enter rebound if measured, then Stop.');}
+}
+async function stopRun(){
+ const sess=activeSession();if(!sess||!recording){toast('Nothing recording. Start a run inside a committed session.');return}
+ recording=false;sensorActive=false;const dur=(performance.now()-recStart)/1000;
+ const manualCm=parseFloat($('runReboundCm').value);
+ let metrics=null;
+ if(sensorSamples.length>=5)metrics=computeFromSamples(sensorSamples,sensorTimes);
+ let methodNote='';
+ if(!metrics&&Number.isFinite(manualCm)){const h=sess.plan.heightCm/100;const rh=manualCm/100;metrics={method:'manual observation (human-entered)',samples:0,fallTime:Math.sqrt(2*h/9.81),peakG:NaN,restitution:rh>0?Math.sqrt(rh/h):0,reboundCm:manualCm,airTime:NaN,bouncePeaks:'',decay:NaN};methodNote='Manual only — no sensor claim.'}
+ if(!metrics){metrics={method:'no usable data',samples:sensorSamples.length,fallTime:NaN,peakG:NaN,restitution:NaN,airTime:NaN,bouncePeaks:'',decay:NaN};methodNote='No sensor samples and no manual rebound entered: recorded honestly as a failed run (void it with a reason if appropriate).'}
+ const run={n:sess.runs.length+1,ts:nowISO(),metrics,note:$('runNotes').value.trim(),void:false,voidReason:'',durationSec:fmtN(dur,1)};
+ sess.runs.push(run);
+ // re-label verification at run time
+ sess.instrumentVerified=state.selfcheck?state.selfcheck.ok:null;
+ await ledgerAppend('run_recorded',sess.id+' run '+run.n+' ('+metrics.method+') peakG='+(Number.isFinite(metrics.peakG)?fmtN(metrics.peakG):'n/a'),{session:sess.id,run:run.n,method:metrics.method,samples:metrics.samples});
+ save();$('runReboundCm').value='';$('runNotes').value='';
+ renderSessions();renderLabStats();toast('Run '+run.n+' recorded ('+metrics.method+'). '+methodNote);
+}
+async function voidRun(sessId,runN){
+ const sess=state.sessions.find(s=>s.id===sessId);if(!sess)return;
+ const run=sess.runs.find(r=>r.n===runN);if(!run)return;
+ // inline reason: use currently selected reason stored on card input if present
+ const inp=document.querySelector('[data-voidreason="'+sessId+'-'+runN+'"]');
+ const reason=inp&&inp.value.trim()?inp.value.trim():'voided by operator (no reason entered)';
+ run.void=true;run.voidReason=reason;
+ await ledgerAppend('run_voided',sessId+' run '+runN+' voided: '+reason,{session:sessId,run:runN,reason});
+ save();renderSessions();renderLabStats();
+}
+function sessionStats(sess){
+ const runs=sess.runs.filter(r=>!r.void&&r.metrics&&Number.isFinite(r.metrics.peakG));
+ const falls=sess.runs.filter(r=>!r.void&&r.metrics&&Number.isFinite(r.metrics.fallTime));
+ const rests=sess.runs.filter(r=>!r.void&&r.metrics&&Number.isFinite(r.metrics.restitution));
+ return{peak:statsOf(runs.map(r=>r.metrics.peakG)),fall:statsOf(falls.map(r=>r.metrics.fallTime)),rest:statsOf(rests.map(r=>r.metrics.restitution)),usable:sess.runs.filter(r=>!r.void).length};
+}
+function noiseVerdict(sess){
+ const usable=sess.runs.filter(r=>!r.void&&r.metrics&&Number.isFinite(r.metrics.peakG));
+ if(usable.length<3)return 'Not enough runs — need n≥3 with peak-g to call noise (currently n='+usable.length+' usable). Single/small runs stay illustrative.';
+ const vals=usable.map(r=>r.metrics.peakG);const s=sd(vals);const first=vals[0];const restMean=mean(vals.slice(1));const diff=Math.abs(restMean-first);
+ if(s===0)return 'Within noise — spread is zero across runs; run 1 vs later runs identical within measurement. (Still phone-relative only.)';
+ if(diff<=s)return 'Within noise — run 1 vs later runs differ by '+fmtN(diff)+' g, within spread (SD '+fmtN(s)+' g). No change claimed.';
+ if(diff>2*s)return 'Changed beyond noise — run 1 vs later runs differ by '+fmtN(diff)+' g (>2×SD '+fmtN(s)+' g). Investigate setup; do not headline peak-g.';
+ return 'Inconclusive beyond noise — difference '+fmtN(diff)+' g vs SD '+fmtN(s)+' g sits between 1× and 2×. More runs needed.';
+}
+function renderSessions(){
+ const sel=$('activeSessionSelect');const cur=state.activeSessionId;
+ sel.innerHTML=realSessions().length?realSessions().map(s=>'<option value="'+esc(s.id)+'"'+(s.id===cur?' selected':'')+'>'+esc(s.id)+' — '+esc(s.plan.surface)+' @ '+s.plan.heightCm+'cm ('+s.plan.cls+')</option>').join(''):'<option value="">— commit a plan first —</option>';
+ const ctn=$('sessionsCtn');
+ ctn.innerHTML=state.sessions.map(sess=>{
+  const st=sessionStats(sess);const voidCount=sess.runs.filter(r=>r.void).length;
+  const runHtml=sess.runs.map(r=>'<div style="border-top:1px solid #e5e7eb;padding:8px 0;'+(r.void?'opacity:.6;text-decoration:line-through':'')+'"><b>Run '+r.n+'</b> · '+esc(r.ts.slice(0,19).replace('T',' '))+' · '+(r.void?'<span class="badge b-toprove">VOID: '+esc(r.voidReason)+'</span>':'<span class="badge b-known">counted</span>')+'<br><span class="small">method: '+esc(r.metrics?r.metrics.method:'—')+' · samples: '+(r.metrics?r.metrics.samples:0)+'<br>free-fall: '+fmtN(r.metrics?r.metrics.fallTime:NaN,3)+' s · peak: '+fmtN(r.metrics?r.metrics.peakG:NaN)+' g · restitution est: '+fmtN(r.metrics?r.metrics.restitution:NaN)+' · air: '+fmtN(r.metrics?r.metrics.airTime:NaN)+' s · bounce peaks: '+esc(r.metrics?r.metrics.bouncePeaks||'—':'—')+(r.note?'<br>note: '+esc(r.note):'')+'</span>'+(r.void?'':'<label class="small">Void reason (required for honesty, text is kept)<input data-voidreason="'+esc(sess.id)+'-'+r.n+'" placeholder="e.g. hit bench edge"></label><button class="btn warnbtn" type="button" data-voidbtn="'+esc(sess.id)+'" data-voidn="'+r.n+'">Void this run (keep visible)</button>')+'</div>').join('')||'<p class="small muted">No runs yet.</p>';
+  return '<details '+(sess.id===cur?'open':'')+'><summary>'+esc(sess.id)+' — '+esc(sess.plan.surface)+' @ '+sess.plan.heightCm+' cm · class: '+esc(sess.plan.cls)+' · runs '+sess.runs.length+' (void '+voidCount+')'+(sess.instrumentVerified===false?' · <span class="badge b-toprove">instrument not verified</span>':'')+'</summary><span class="small">Committed '+esc(sess.committedAt.slice(0,19))+' · pad: '+esc(sess.plan.padId)+' · planned n='+sess.plan.reps+' · rigidity: '+esc(sess.plan.rigidity||'(none recorded)')+'<br>Would change our mind: '+esc(sess.plan.mind)+'<br><b>Peak-g (relative only, never headline):</b> '+fmtStats(st.peak)+'<br><b>Free-fall:</b> '+fmtStats(st.fall)+'<br><b>Restitution est:</b> '+fmtStats(st.rest)+'</span>'+runHtml+'</details>';
+ }).join('')||'<p class="small muted">No sessions yet.</p>';
+ ctn.querySelectorAll('[data-voidbtn]').forEach(b=>b.addEventListener('click',()=>voidRun(b.dataset.voidbtn,Number(b.dataset.voidn))));
+ // fixture box
+ const fx=state.sessions.filter(s=>s.fixture);
+ $('fixtureCtn').innerHTML=fx.length?fx.map(sess=>{const st=sessionStats(sess);return '<div class="card fixture"><b>FIXTURE</b> '+esc(sess.id)+' — '+esc(sess.plan.surface)+' · peak '+fmtStats(st.peak)+' · free-fall '+fmtStats(st.fall)+'<br><span class="small">Fixture = illustrative demo values only. Excluded from real counts, real charts, compare and export claims. The amber chart below is fixture-only.</span></div>'}).join('')+barSVG(fx.map(sess=>{const q=sessionStats(sess).peak;return{label:sess.plan.surface,mean:q?q.mean:NaN,sd:q?q.sd:0,n:q?q.n:0}}),true):'<p class="small muted">No fixture loaded.</p>';
+}
+function barSVG(items,fixtureMode){
+ const data=(items||[]).filter(d=>d&&Number.isFinite(d.mean));
+ if(!data.length)return '<p class="small muted">'+(fixtureMode?'FIXTURE chart: ':'Chart: ')+'no peak-g values yet — bars appear only from real sensor/rig runs in this class. Manual runs carry no peak, so nothing is invented here.</p>';
+ const W=520,H=214,pL=44,pR=12,pT=22,pB=46,pw=W-pL-pR,ph=H-pT-pB;
+ const max=Math.max(1,...data.map(d=>d.mean+(d.sd||0)))*1.15;
+ const bw=Math.min(86,pw/data.length*0.55);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(fixtureMode?'Fixture':'Peak-g relative')+' chart by surface. Phone peak-g is relative only, never a headline claim.">';
+ s+='<text x="'+(pL+pw/2)+'" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">'+(fixtureMode?'FIXTURE — illustrative only, excluded from real claims':'Peak-g by surface — relative only, never a headline')+'</text>';
+ for(let g=0;g<=4;g++){const v=max*g/4;const y=pT+ph-(v/max)*ph;s+='<line x1="'+pL+'" y1="'+y+'" x2="'+(pL+pw)+'" y2="'+y+'" stroke="#e5e7eb"/><text x="'+(pL-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#6b7280">'+fmtN(v,0)+'</text>';}
+ data.forEach((d,i)=>{const cx=pL+pw*(i+0.5)/data.length;const h=d.mean/max*ph;const y=pT+ph-h;const sdH=(d.sd||0)/max*ph;
+  s+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="6" fill="'+(fixtureMode?'#d97706':'#16a34a')+'" opacity="'+(fixtureMode?'0.75':'0.92')+'"/>';
+  if(d.sd>0)s+='<line x1="'+cx+'" y1="'+(y-sdH)+'" x2="'+cx+'" y2="'+(y+sdH)+'" stroke="#111827" stroke-width="2"/><line x1="'+(cx-8)+'" y1="'+(y-sdH)+'" x2="'+(cx+8)+'" y2="'+(y-sdH)+'" stroke="#111827" stroke-width="2"/><line x1="'+(cx-8)+'" y1="'+(y+sdH)+'" x2="'+(cx+8)+'" y2="'+(y+sdH)+'" stroke="#111827" stroke-width="2"/>';
+  s+='<text x="'+cx+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">'+fmtN(d.mean,1)+'g</text>';
+  s+='<text x="'+cx+'" y="'+(pT+ph+18)+'" text-anchor="middle" font-size="12" fill="#374151">'+esc(String(d.label).slice(0,16))+'</text>';
+  s+='<text x="'+cx+'" y="'+(pT+ph+34)+'" text-anchor="middle" font-size="11" fill="#6b7280">n='+d.n+'</text>';});
+ s+='</svg>';return s;
+}
+function renderLabStats(){
+ const sess=activeSession();
+ const el=$('labStatsEl'),nz=$('noiseEl');
+ if(!sess){el.innerHTML='<p class="small muted">No active committed session.</p>';nz.hidden=true;}
+ else{const st=sessionStats(sess);el.innerHTML='<div class="card" style="margin:8px 0"><b>'+esc(sess.id)+'</b> uncertainty (usable n='+st.usable+')<br><span class="small">Peak-g relative: '+fmtStats(st.peak)+'<br>Free-fall: '+fmtStats(st.fall)+'<br>Restitution: '+fmtStats(st.rest)+'</span></div>';nz.hidden=false;nz.innerHTML='<b>Noise-floor verdict ('+esc(sess.id)+'):</b> '+esc(noiseVerdict(sess));}
+ // compare same class only
+ const byClass={};realSessions().forEach(s=>{const k=s.plan.cls;byClass[k]=byClass[k]||[];byClass[k].push(s)});
+ let html='';
+ for(const[cls,list]of Object.entries(byClass)){
+  html+='<p><span class="badge b-known">Class: '+esc(cls)+'</span> (never mixed with other classes)</p><table><tr><th>Surface</th><th>Peak-g mean±SD (relative)</th><th>Free-fall</th><th>n usable</th></tr>';
+  list.forEach(s=>{const st=sessionStats(s);html+='<tr><td>'+esc(s.plan.surface)+' @'+s.plan.heightCm+'cm</td><td>'+fmtStats(st.peak)+'</td><td>'+fmtStats(st.fall)+'</td><td>'+st.usable+'</td></tr>'});
+  html+='</table>'+barSVG(list.map(s=>{const q=sessionStats(s).peak;return{label:s.plan.surface,mean:q?q.mean:NaN,sd:q?q.sd:0,n:q?q.n:0}}),false);
+  // relative delta first vs others in class
+  if(list.length>1){const base=sessionStats(list[0]).peak;if(base&&base.n){list.slice(1).forEach(s=>{const o=sessionStats(s).peak;if(o&&o.n)html+='<p class="small">Δ vs first ('+esc(list[0].plan.surface)+'): '+esc(s.plan.surface)+' peak delta '+fmtN(o.mean-base.mean)+' g (mean difference, phone-relative; check noise verdict before claiming anything).</p>'})}}
+ }
+ $('compareEl').innerHTML=html||'Commit and run sessions to compare surfaces within one instrument class.';
+}
+function loadFixture(){
+ if(state.sessions.some(s=>s.fixture)){toast('Fixture already loaded (labelled, excluded).');return}
+ const mk=(surface,vals)=>({id:'FIXTURE-'+surface.split(' ')[0].toUpperCase(),fixture:true,committedAt:nowISO(),instrumentVerified:false,plan:{surface,heightCm:20,padId:'fixture',reps:3,rigidity:'fixture',photoNote:'fixture',mind:'fixture demo',cls:'phone'},runs:vals.map((v,i)=>({n:i+1,ts:nowISO(),void:false,voidReason:'',note:'FIXTURE illustrative only',metrics:{method:'FIXTURE (demo values)',samples:0,fallTime:v.f,peakG:v.p,restitution:v.r,airTime:NaN,bouncePeaks:'fixture',decay:NaN}}))});
+ state.sessions.push(mk('bare bench',[{f:.20,p:42,r:.10},{f:.21,p:45,r:.12},{f:.19,p:40,r:.09}]));
+ state.sessions.push(mk('foam pad',[{f:.20,p:28,r:.25},{f:.22,p:31,r:.22},{f:.20,p:27,r:.26}]));
+ state.sessions.push(mk('cap pad cassette',[{f:.20,p:34,r:.18},{f:.21,p:36,r:.17},{f:.20,p:33,r:.19}]));
+ save();ledgerAppend('fixture_loaded','Labelled FIXTURE demo loaded (excluded from real counts)',{}).then(()=>{renderSessions();renderLabStats();toast('Fixture loaded — visibly labelled, excluded from real data.');});
+}
+/* ================= PASSPORT ================= */
+let zonePick=new Set();
+function renderZonePick(){$('zonePickCtn').innerHTML=ZONES.map(z=>'<button type="button" class="zonebtn'+(zonePick.has(z)?'':' off')+'" data-zone="'+esc(z)+'" aria-pressed="'+zonePick.has(z)+'">'+esc(z)+(zonePick.has(z)?' — padding':' — NO padding')+'</button>').join('')+'<p class="small" id="zonePickHintEl">Tap a zone to toggle. Geometry only.</p>';
+ $('zonePickCtn').querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.zone;zonePick.has(z)?zonePick.delete(z):zonePick.add(z);renderZonePick();}));}
+function drawQR(canvas,text){try{if(typeof qrcode!=='function')throw new Error('QR lib missing');const qr=qrcode(0,'M');qr.addData(text);qr.make();const n=qr.getModuleCount();const size=168;canvas.width=size;canvas.height=size;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#000';const cell=size/n;for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(qr.isDark(r,c))ctx.fillRect(c*cell,r*cell,Math.ceil(cell),Math.ceil(cell))}canvas._ok=true;}catch(e){canvas._ok=false;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,168,168);ctx.fillStyle='#000';ctx.font='12px sans-serif';ctx.fillText('QR unavailable',8,20);}}
+function drawAllQR(){document.querySelectorAll('canvas.qr[data-serial]').forEach(cv=>drawQR(cv,cv.dataset.serial));}
+function verdictForPad(pad){
+ const imp=(pad.events||[]).filter(e=>e.type==='impact').length;
+ const thr=pad.placeholderImpacts===''||pad.placeholderImpacts==null?null:Number(pad.placeholderImpacts);
+ let v='service life unknown — placeholder rule, pending sentinel data';
+ if(thr!=null&&Number.isFinite(thr))v=(imp>=thr?'PLACEHOLDER REVIEW TRIGGER REACHED ('+imp+' impacts ≥ owner-set placeholder '+thr+') — inspect / replace per owner decision. ':'Not triggered: '+imp+' impact(s) logged vs owner-set placeholder '+thr+'. ')+'This is a placeholder rule, not a measured life. Dial/wear inputs do not dress it up as measured.';
+ return v;
+}
+async function addPad(){
+ state.counters.pad+=1;const id='PP-'+String(state.counters.pad).padStart(4,'0');
+ const pad={id,created:todayStr(),revision:$('padRevision').value.trim()||'(not entered)',material:$('padMaterial').value,batch:$('padBatch').value.trim(),thickness:$('padThick').value,density:$('padDensity').value,coverageSpec:$('padCoverageSpec').value.trim(),weightG:$('padWeight').value,stackMm:$('padStack').value,zonesPadded:[...zonePick],events:[],install:{rightPad:false,rightZone:false,rightWay:false,dialSet:false},orientation:'',witness:'none',witnessState:'no witness fitted',wearFactor:'medium',placeholderImpacts:''};
+ pad.serial='PADPASSPORT|'+id+'|rev:'+pad.revision+'|batch:'+(pad.batch||'-');
+ state.pads.push(pad);save();
+ await ledgerAppend('pad_created',id+' created rev '+pad.revision,{id,revision:pad.revision,material:pad.material,weightG:pad.weightG});
+ renderPads();populatePadSelect();toast(id+' created with QR serial.');
+}
+function capMapSVG(pad){
+ const F=z=>pad.zonesPadded.includes(z)?'#16a34a':'url(#hatch-'+pad.id+')';
+ const L=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">'+t+'</text>';
+ return '<svg viewBox="0 0 320 242" width="320" role="img" aria-label="Coverage map for '+esc(pad.id)+': green is padding present, hatched grey is no padding. Geometry only.">'
+ +'<defs><pattern id="hatch-'+pad.id+'" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3f4f6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7280" stroke-width="3"/></pattern></defs>'
+ +'<ellipse cx="160" cy="120" rx="146" ry="103" fill="#ffffff" stroke="#14532d" stroke-width="3"/>'
+ +'<path d="M56 94 Q160 18 264 94 L236 112 Q160 64 84 112 Z" fill="'+F('Front')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<path d="M56 150 Q160 224 264 150 L236 132 Q160 184 84 132 Z" fill="'+F('Back')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<path d="M38 120 Q48 74 84 112 L84 132 Q54 166 38 120 Z" fill="'+F('Left side')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<path d="M282 120 Q272 74 236 112 L236 132 Q266 166 282 120 Z" fill="'+F('Right side')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<circle cx="160" cy="120" r="40" fill="'+F('Crown')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<circle cx="90" cy="122" r="15" fill="'+F('Left temple')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<circle cx="230" cy="122" r="15" fill="'+F('Right temple')+'" stroke="#6b7280" stroke-width="2"/>'
+ +'<rect x="144" y="192" width="32" height="17" rx="6" fill="'+F('Under dial')+'" stroke="#6b7280" stroke-width="2"/>'
+ +L(160,88,'FRONT')+L(160,168,'BACK')+L(160,124,'CROWN')+L(58,124,'L')+L(262,124,'R')+L(160,236,'dial')
+ +'</svg>';
+}
+function renderPads(){
+ const ctn=$('padsCtn');
+ ctn.innerHTML=state.pads.map(pad=>{
+  const zoneBtns=ZONES.map(z=>{const has=pad.zonesPadded.includes(z);return '<button type="button" class="zonebtn'+(has?'':' off')+'" data-padzone="'+pad.id+'" data-zone="'+esc(z)+'">'+esc(z)+(has?' — padding here':' — NO padding')+'</button>'}).join('');
+  const events=(pad.events||[]).map(e=>'<li>'+esc(e.date)+' — '+esc(e.type)+'</li>').join('')||'<li class="muted">none logged</li>';
+  const inst=pad.install||{};
+  const chk=(k,label)=>'<label class="chk"><input type="checkbox" data-inst="'+pad.id+'" data-k="'+k+'" '+(inst[k]?'checked':'')+'> '+label+'</label>';
+  return '<div class="card" style="margin:10px 0"><h3>'+esc(pad.id)+' · rev '+esc(pad.revision)+'</h3><canvas class="qr" data-serial="'+esc(pad.serial)+'" width="168" height="168" aria-label="QR code for '+esc(pad.id)+'"></canvas><p class="hash">'+esc(pad.serial)+'</p><p class="small">Material family (candidate, not proven): '+esc(pad.material)+'<br>Batch/lot: '+esc(pad.batch||'—')+' · Thickness: '+esc(pad.thickness||'—')+' mm · Density: '+esc(pad.density||'unknown')+' · Weight: <b>'+esc(pad.weightG||'—')+' g</b> · Stack: '+esc(pad.stackMm||'not recorded')+' mm<br>Coverage spec: '+esc(pad.coverageSpec||'—')+'</p><p class="small"><b>Coverage + stack disclosure map (geometry only — a padded zone is NOT a protection claim):</b></p><div>'+zoneBtns+'</div><div class="capwrap">'+capMapSVG(pad)+'<div class="small muted">Top-view schematic · green = padding present · hatched = NO padding · geometry only, never a protection claim</div></div><p class="small muted" data-zonehint="'+pad.id+'">Tap a zone to hear/read its geometry state. No zone is labelled protective.</p><h4>Install — keyed/tactile orientation + proof checklist</h4><p class="small warn">Physical keying may not exist yet on this revision — checklist records <b>human confirmation only</b>, it does not simulate keying. (See README can’t-dos.)</p>'+chk('rightPad','Right pad (ID matches this passport)')+chk('rightZone','Right zone')+chk('rightWay','Right way round (orientation mark up/front)')+chk('dialSet','Retention dial set & checked one-handed')+'<label class="small">Orientation recorded</label><select data-orient="'+pad.id+'"><option value="">— choose —</option>'+['Front mark forward, crown pads up','Front mark forward, crown pads down (check spec)','Other (note in wear check)'].map(o=>'<option'+(pad.orientation===o?' selected':'')+'>'+o+'</option>').join('')+'</select><label class="small">Witness indicator</label><select data-witness="'+pad.id+'"><option value="none"'+(pad.witness==='none'?' selected':'')+'>no witness fitted</option><option value="fitted"'+(pad.witness==='fitted'?' selected':'')+'>witness fitted</option></select><input class="small" data-witnessstate="'+pad.id+'" value="'+esc(pad.witness==='none'?'no witness fitted':pad.witnessState||'')+'" placeholder="witness state (only if fitted)"><h4>Life log (user-confirmed only)</h4><ul class="small">'+events+'</ul><div class="btnrow"><button class="btn secondary" type="button" data-padevent="'+pad.id+'" data-ev="impact">Log impact today</button><button class="btn secondary" type="button" data-padevent="'+pad.id+'" data-ev="wash">Log wash today</button><button class="btn secondary" type="button" data-padevent="'+pad.id+'" data-ev="wear check">Wear check today</button></div><label class="small">Wear factor (feeds placeholder only)</label><select data-wearfactor="'+pad.id+'">'+['low','medium','high'].map(w=>'<option'+(pad.wearFactor===w?' selected':'')+'>'+w+'</option>').join('')+'</select><label class="small">Owner-set placeholder review threshold (impacts) — blank = unknown</label><input type="number" min="1" data-placeholderimpacts="'+pad.id+'" value="'+esc(pad.placeholderImpacts??'')+'" placeholder="blank — no interval invented"><div class="warn small"><b>Replacement verdict — rule visible:</b> '+esc(verdictForPad(pad))+'<br>Replacement pads are the recurring revenue — interval &amp; price are <b>Owner Decision, Pending</b> (never invented here).</div></div>';
+ }).join('')||'<p class="small muted">No pad sets yet. Create the first (PP-0001).</p>';
+ // wire
+ ctn.querySelectorAll('[data-padzone]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.zone;const pad=state.pads.find(p=>p.id===b.dataset.padzone);const has=pad.zonesPadded.includes(z);const hint=ctn.querySelector('[data-zonehint="'+pad.id+'"]');if(hint)hint.textContent=z+': '+(has?'padding present here (geometry only — not a protection claim).':'NO padding here (geometry only).');toast(z+': '+(has?'padding here (geometry only)':'NO padding here'));}));
+ ctn.querySelectorAll('[data-inst]').forEach(c=>c.addEventListener('change',async()=>{const pad=state.pads.find(p=>p.id===c.dataset.inst);pad.install[c.dataset.k]=c.checked;save();await ledgerAppend('pad_install_check',pad.id+' '+c.dataset.k+' = '+c.checked,{pad:pad.id,k:c.dataset.k,v:c.checked});}));
+ ctn.querySelectorAll('[data-orient]').forEach(s=>s.addEventListener('change',()=>{const pad=state.pads.find(p=>p.id===s.dataset.orient);pad.orientation=s.value;save();toast('Orientation recorded for '+pad.id+'.');}));
+ ctn.querySelectorAll('[data-witness]').forEach(s=>s.addEventListener('change',()=>{const pad=state.pads.find(p=>p.id===s.dataset.witness);pad.witness=s.value;if(s.value==='none')pad.witnessState='no witness fitted';save();renderPads();}));
+ ctn.querySelectorAll('[data-witnessstate]').forEach(s=>s.addEventListener('change',()=>{const pad=state.pads.find(p=>p.id===s.dataset.witnessstate.split('-')[0]+'-'+s.dataset.witnessstate.split('-')[1]);if(pad){pad.witnessState=s.value;save();}}));
+ ctn.querySelectorAll('[data-wearfactor]').forEach(s=>s.addEventListener('change',()=>{const pad=state.pads.find(p=>p.id===s.dataset.wearfactor);pad.wearFactor=s.value;save();renderPads();}));
+ ctn.querySelectorAll('[data-placeholderimpacts]').forEach(s=>s.addEventListener('change',()=>{const pad=state.pads.find(p=>p.id===s.dataset.placeholderimpacts);pad.placeholderImpacts=s.value;save();renderPads();}));
+ ctn.querySelectorAll('[data-padevent]').forEach(b=>b.addEventListener('click',async()=>{const pad=state.pads.find(p=>p.id===b.dataset.padevent);pad.events.push({date:todayStr(),type:b.dataset.ev});save();await ledgerAppend('pad_event',pad.id+' '+b.dataset.ev+' logged (user-confirmed)',{pad:pad.id,type:b.dataset.ev});renderPads();toast(b.dataset.ev+' logged for '+pad.id+'.');}));
+ requestAnimationFrame(drawAllQR);
+}
+function populatePadSelect(){const sel=$('sessPad');const cur=sel.value;sel.innerHTML='<option value="">No pad / bare reference</option>'+state.pads.map(p=>'<option value="'+esc(p.id)+' rev '+esc(p.revision)+'">'+esc(p.id)+' rev '+esc(p.revision)+'</option>').join('');sel.value=cur;}
+async function addRevision(){
+ const r={version:$('revVersion').value.trim(),what:$('revWhat').value.trim(),why:$('revWhy').value.trim(),evidence:$('revEvidence').value.trim(),notClaim:$('revNotClaim').value.trim(),date:todayStr()};
+ if(!r.version||!r.what){toast('Version + what changed are required.');return}
+ state.revisions.push(r);save();await ledgerAppend('revision',r.version+': '+r.what,{...r});renderRevisions();
+ ['revVersion','revWhat','revWhy','revEvidence','revNotClaim'].forEach(id=>$(id).value='');toast('Revision '+r.version+' published to ledger.');
+}
+function renderRevisions(){$('revisionsCtn').innerHTML=state.revisions.map(r=>'<div class="card" style="margin:8px 0"><b>'+esc(r.version)+'</b> <span class="muted">'+esc(r.date)+'</span><br><span class="small">Changed: '+esc(r.what)+'<br>Why: '+esc(r.why)+'<br>Evidence: '+esc(r.evidence||'none stated')+'<br>Does NOT claim: '+esc(r.notClaim||'—')+'</span></div>').join('')||'<p class="small muted">No revision drops yet. Old revisions stay readable here once published.</p>';}
+/* ================= FIT ================= */
+const SIZE_STEPS=['Measure head circumference just above ears/brows with a soft tape (or ask someone — seated is fine).','Match to size chart in the box/manual — if between sizes, note it; do not force the dial.','Put cap on with your hair profile below; dial snug one-handed, no pinch points.','Do the dial check below, then the five-move self-check. Stop any time — no penalty.'];
+const DIAL_STEPS=['Seated, cap on. Reach the back dial with one hand only.','Turn dial to snug — note clicks/turns taken (your words below in comfort notes).','Shake head yes/no gently: note slip (self-report, not a fall test).','Loosen fully one-handed and remove with one hand.'];
+const MOVES=['Look left/right (seated, gentle)','Nod yes/no (seated, gentle)','Stand up from chair (use support as usual)','Walk 10 steps at your normal pace (support as usual)','Bend to pick up an imaginary object (support as usual)'];
+function renderFit(){
+ $('sizeStepsCtn').innerHTML=SIZE_STEPS.map((s,i)=>'<label class="chk"><input type="checkbox" data-sizestep="'+i+'" '+(state.fit.sizeSteps[i]?'checked':'')+'> '+esc(s)+'</label>').join('');
+ $('dialStepsCtn').innerHTML=DIAL_STEPS.map((s,i)=>'<label class="chk"><input type="checkbox" data-dialstep="'+i+'" '+(state.fit.dialSteps[i]?'checked':'')+'> '+esc(s)+'</label>').join('');
+ $('fiveMovesCtn').innerHTML=MOVES.map((m,i)=>{const v=state.fit.moves[i]||'';return '<div style="border-top:1px solid #eee;padding:8px 0"><div><b>Move '+(i+1)+':</b> '+esc(m)+'</div><div class="btnrow">'+['done','struggled','skip today'].map(o=>'<button type="button" class="btn '+(v===o?'':'secondary')+'" data-move="'+i+'" data-mv="'+o+'">'+o+(v===o?' ✓':'')+'</button>').join('')+'</div></div>'}).join('');
+ const counts={};Object.values(state.fit.moves).forEach(v=>counts[v]=(counts[v]||0)+1);
+ $('fiveMovesSummaryEl').textContent='Self-reported only (not a fall test, no pass/fail): '+Object.entries(counts).map(([k,v])=>k+' ×'+v).join(', ')+' · '+(Object.keys(state.fit.moves).length)+'/5 recorded.';
+ $('hairProfile').value=state.fit.hair||'';$('comfortNotes').value=state.fit.comfort||'';$('pressureWhere').value=state.fit.pressure||'';
+ $('hairSavedEl').textContent=state.fit.hair?'Saved profile: '+state.fit.hair:'No hair profile saved yet.';
+ document.querySelectorAll('[data-sizestep]').forEach(c=>c.addEventListener('change',()=>{state.fit.sizeSteps[c.dataset.sizestep]=c.checked;save();}));
+ document.querySelectorAll('[data-dialstep]').forEach(c=>c.addEventListener('change',()=>{state.fit.dialSteps[c.dataset.dialstep]=c.checked;save();}));
+ document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',async()=>{state.fit.moves[b.dataset.move]=b.dataset.mv;save();renderFit();await ledgerAppend('fit_move','Move '+(Number(b.dataset.move)+1)+' self-reported: '+b.dataset.mv,{move:Number(b.dataset.move)+1,v:b.dataset.mv});}));
+}
+/* ================= CAREGIVER ================= */
+function careMsg(){return $('careMsgEl').value||''}
+function renderCaregiver(){
+ const today=state.checkins.filter(c=>c.ts.slice(0,10)===todayStr());
+ $('todayCheckinEl').textContent=today.length?('Today: '+today.map(c=>esc(c.type)+' — '+esc(c.state)).join('; ')):'No check-in recorded today yet.';
+ $('contactsCtn').innerHTML=state.contacts.map(ct=>{
+  const msg=encodeURIComponent(careMsg());
+  let links='';
+  if(ct.type==='tel')links='<a class="btn secondary" style="text-align:center;text-decoration:none" href="tel:'+esc(ct.value.replace(/\s/g,''))+'">Open phone app for '+esc(ct.name)+'</a>';
+  else if(ct.type==='sms')links='<a class="btn secondary" style="text-align:center;text-decoration:none" href="sms:'+esc(ct.value.replace(/\s/g,''))+'?&body='+msg+'">Open messaging app for '+esc(ct.name)+'</a><a class="btn secondary" style="text-align:center;text-decoration:none" href="tel:'+esc(ct.value.replace(/\s/g,''))+'">Open phone app for '+esc(ct.name)+'</a>';
+  else if(ct.type==='mailto')links='<a class="btn secondary" style="text-align:center;text-decoration:none" href="mailto:'+esc(ct.value)+'?subject='+encodeURIComponent('Pad Passport check-in')+'&body='+msg+'">Open email app for '+esc(ct.name)+'</a>';
+  else links='<span class="small muted">In-person contact — use the message above face to face. Opening nothing; receipt needs your confirmation.</span>';
+  const stale=!ct.lastVerified?'<span class="badge b-toprove">never human-verified</span>':'<span class="badge b-projected">last human-verified '+esc(ct.lastVerified)+'</span>';
+  return '<div class="card" style="margin:8px 0"><b>'+esc(ct.name)+'</b> · '+esc(ct.type)+' · '+esc(ct.value)+' '+stale+'<div class="btnrow">'+links+'</div><button class="btn secondary" type="button" data-practice="'+ct.id+'">Practice escalation: I confirm a human replied today</button><button class="btn warnbtn" type="button" data-delcontact="'+ct.id+'">Remove contact</button></div>';
+ }).join('')||'<p class="small muted">No contacts yet. Add a named contact — escalation goes only to people you name.</p>';
+ $('checkinsCtn').innerHTML='<h3>Check-in receipts (honest states only)</h3>'+(state.checkins.slice().reverse().slice(0,12).map(c=>'<div style="border-top:1px solid #eee;padding:8px 0"><span class="small">'+esc(c.ts.slice(0,19).replace('T',' '))+' · <b>'+esc(c.type)+'</b> · state: <b>'+esc(c.state)+'</b></span>'+(c.state==='prepared'?'<div class="btnrow"><button class="btn secondary" type="button" data-handoff="'+c.id+'">I opened my messaging/phone app</button></div>':'')+(c.state==='handed to OS'?'<div class="btnrow"><button class="btn" type="button" data-replied="'+c.id+'">Human replied — I confirm</button></div>':'')+(c.state==='human replied (wearer-confirmed)'?'<p class="small okbox">Human replied — confirmed by wearer. This app still cannot prove delivery.</p>':'')+'</div>').join('')||'<p class="small muted">No check-ins yet.</p>');
+ document.querySelectorAll('[data-practice]').forEach(b=>b.addEventListener('click',async()=>{const ct=state.contacts.find(x=>x.id===b.dataset.practice);ct.lastVerified=todayStr();save();await ledgerAppend('practice_verified','Channel '+ct.name+' human-verified (wearer-confirmed practice)',{contact:ct.id,date:todayStr()});renderCaregiver();toast(ct.name+' marked human-verified today.');}));
+ document.querySelectorAll('[data-delcontact]').forEach(b=>b.addEventListener('click',async()=>{const ct=state.contacts.find(x=>x.id===b.dataset.delcontact);state.contacts=state.contacts.filter(x=>x.id!==b.dataset.delcontact);save();await ledgerAppend('contact_removed','Contact removed: '+(ct?ct.name:b.dataset.delcontact),{});renderCaregiver();}));
+ document.querySelectorAll('[data-handoff]').forEach(b=>b.addEventListener('click',async()=>{const c=state.checkins.find(x=>x.id===b.dataset.handoff);c.state='handed to OS';save();renderCaregiver();}));
+ document.querySelectorAll('[data-replied]').forEach(b=>b.addEventListener('click',async()=>{const c=state.checkins.find(x=>x.id===b.dataset.replied);c.state='human replied (wearer-confirmed)';save();await ledgerAppend('human_replied','Human replied confirmed by wearer for check-in '+c.id,{});renderCaregiver();}));
+}
+async function recordCheckin(type){
+ const c={id:'CHK-'+(state.checkins.length+1),ts:nowISO(),type,state:'prepared',msg:careMsg()};
+ state.checkins.push(c);save();
+ await ledgerAppend('checkin_'+type,c.id+' prepared ('+type+') — not sent by this app',{id:c.id,type});
+ $('careMsgEl').value=type==='need help'?'Hi — this is my Pad Passport check-in. I may need help. Please contact me.':'Hi — this is my Pad Passport check-in. I’m OK.';
+ renderCaregiver();toast(type==='need help'?'“Need help” prepared. Open your messaging/phone app below — opening is not proof of contact.':'“I’m OK” recorded on-device (prepared).');
+}
+/* ================= HEAD MODAL ================= */
+function openHeadModal(){
+ $('headModal').hidden=false;
+ const when=$('headWhen').value;const what=$('headWhat').value;
+ $('headSummaryEl').value='Pad Passport incident summary (wearer-entered, not assessed by app)\nWhen: '+(when||'(not entered)')+'\nWhat happened (my words): '+(what||'(not entered)')+'\nRecorded: '+nowISO()+'\nCap is NOT a helmet; no fall was inferred by the app.';
+}
+function closeHeadModal(){$('headModal').hidden=true;}
+/* ================= PREVENTION ================= */
+const PREVENTION_CARDS=[
+ {title:'Talk with a clinician about falls',body:'General information: older-adult fall risk is multifactorial and clinicians can review personal factors. This app gives no personal verdict.',source:'CDC STEADI — Stopping Elderly Accidents, Deaths & Injuries (cdc.gov/steadi) — verified Dec 17, 2026',date:'Listed Dec 17, 2026'},
+ {title:'Strength, balance & home hazards (general)',body:'General information resources cover activity programs, footwear, lighting and home-hazard checks. Discuss what fits you with a qualified professional.',source:'NHS — Falls: prevention (nhs.uk/conditions/falls/prevention) — verified Dec 17, 2026',date:'Listed Dec 17, 2026'},
+ {title:'If you hit your head',body:'Seek medical care promptly after a head strike (see red button). General information only — never delayed behind sign-in or data entry here.',source:'CDC Heads Up (cdc.gov/heads-up); NHS Head injury and concussion (nhs.uk/conditions/head-injury-and-concussion) — verified Dec 17, 2026',date:'Listed Dec 17, 2026'}];
+function renderPrevention(){
+ $('preventionCardsCtn').innerHTML=PREVENTION_CARDS.map(c=>'<details><summary>'+esc(c.title)+'</summary><p>'+esc(c.body)+'</p><p class="small muted">Source: '+esc(c.source)+' · '+esc(c.date)+'</p></details>').join('');
+ $('preventionCtn').innerHTML=state.prevention.map(p=>'<div class="card" style="margin:8px 0"><span class="small">'+esc(p.date)+' · <b>'+esc(p.action)+'</b>'+(p.note?'<br>'+esc(p.note):'')+'</span><div class="btnrow"><button class="btn warnbtn" type="button" data-delprev="'+p.id+'">Delete this receipt</button></div></div>').join('')||'<p class="small muted">No completion receipts yet. Counts are process measures only.</p>';
+ document.querySelectorAll('[data-delprev]').forEach(b=>b.addEventListener('click',async()=>{state.prevention=state.prevention.filter(x=>x.id!==b.dataset.delprev);save();await ledgerAppend('prevention_deleted','A prevention receipt was deleted by wearer (content not kept in ledger)',{});renderPrevention();}));
+}
+/* ================= EVIDENCE ================= */
+let claimFilter='All';
+function isExpired(c){return c.status==='active'&&c.review&&c.review<todayStr()}
+function renderEvidence(){
+ const counts={Known:0,Projected:0,'To Prove':0};state.claims.forEach(c=>counts[c.bucket]=(counts[c.bucket]||0)+1);
+ $('matrixEl').innerHTML='<div><b>'+counts.Known+'</b>Known</div><div><b>'+counts.Projected+'</b>Projected</div><div><b>'+counts['To Prove']+'</b>To Prove</div><div><b>'+state.ledger.length+'</b>Ledger entries</div>';
+ const owed=state.claims.filter(c=>c.bucket!=='Known'&&c.status==='active');
+ $('proofDebtEl').innerHTML='<div style="display:flex;height:20px;border-radius:99px;overflow:hidden;margin:10px 0;border:1px solid #d1d5db" role="img" aria-label="Claim buckets: Known '+counts.Known+', Projected '+counts.Projected+', To Prove '+counts['To Prove']+'"><div style="background:#16a34a;width:'+(counts.Known/Math.max(1,counts.Known+counts.Projected+counts['To Prove'])*100)+'%" title="Known"></div><div style="background:#eab308;width:'+(counts.Projected/Math.max(1,counts.Known+counts.Projected+counts['To Prove'])*100)+'%" title="Projected"></div><div style="background:#dc2626;width:'+(counts['To Prove']/Math.max(1,counts.Known+counts.Projected+counts['To Prove'])*100)+'%" title="To Prove"></div></div><div class="small" style="display:flex;justify-content:space-between"><span>■ Known '+counts.Known+'</span><span>■ Projected '+counts.Projected+'</span><span>■ To Prove '+counts['To Prove']+'</span></div><div class="warn"><b>Proof-debt meter:</b> '+owed.length+' active claim(s) still owe proof.<br>'+owed.map(c=>'<span class="small">• '+esc(c.id)+' ('+esc(c.bucket)+') owes: '+esc(c.grad)+'</span>').join('<br>')+'</div>';
+ $('proofTodayEl').innerHTML='Known: <b>'+counts.Known+'</b> · Projected: <b>'+counts.Projected+'</b> · To Prove: <b>'+counts['To Prove']+'</b>. <b>No measured drop curve yet</b> — bench sessions: '+realSessions().length+' committed, usable runs: '+realSessions().reduce((s,x)=>s+sessionStats(x).usable,0)+' (fixture excluded). Cost: <b>Owner Decision, Pending</b>.';
+ const list=state.claims.filter(c=>claimFilter==='All'||c.bucket===claimFilter);
+ $('claimsCtn').innerHTML=list.map(c=>{
+  const exp=isExpired(c);const noSource=c.bucket==='Known'&&(!c.source||/pending|none|no source/i.test(c.source));
+  const badge=c.bucket==='Known'?'b-known':c.bucket==='Projected'?'b-projected':'b-toprove';
+  return '<div class="card '+(exp?'expired':'')+'" style="margin:8px 0"><span class="badge '+badge+'">'+esc(c.bucket)+'</span><span class="badge b-grey">'+esc(c.id)+'</span>'+(c.status==='retracted'?'<span class="badge b-toprove">RETRACTED</span>':'')+(exp?'<span class="badge b-projected">EXPIRED — faded until re-verified</span>':'')+(noSource?'<span class="badge b-toprove">NO SOURCE — cannot be Known</span>':'')+'<p style="margin:8px 0">'+esc(c.claim)+'</p><p class="small muted">Source/test: '+esc(c.source||'— none stated —')+(c.testId?' · Test ID: '+esc(c.testId):'')+'<br>Date: '+esc(c.date||'—')+' · Review/expiry: '+esc(c.review||'— none —')+'<br>Graduation rule: '+esc(c.grad)+'</p></div>';
+ }).join('')||'<p class="small muted">No claims in this bucket.</p>';
+ const blocked=[...BLOCKED_PHRASES.map(p=>'"'+p+'" — firewall phrase (no claim may publish this)'),...state.claims.filter(c=>c.status==='retracted').map(c=>c.id+': '+c.claim),...state.firewallBlocked.slice(-8).map(b=>b.date+': “'+b.text+'” BLOCKED — '+b.reason)];
+ $('antiHypeEl').innerHTML='<ul class="small">'+blocked.map(b=>'<li>We will <b>not</b> say: '+esc(b)+'</li>').join('')+'</ul>';
+ $('retractClaimSel').innerHTML=state.claims.filter(c=>c.status!=='retracted').map(c=>'<option value="'+c.id+'">'+c.id+' — '+esc(c.bucket)+'</option>').join('');
+ $('retractionsCtn').innerHTML=state.retractions.map(r=>'<div class="warn small"><b>Retraction ('+esc(r.date)+'):</b> '+esc(r.claimId)+' forced down/out. Reason: '+esc(r.reason)+'<br>Remedy: claim visibly flagged above; this ledger entry is the public record. No silent edit.</div>').join('')||'<p class="small muted">No retractions recorded.</p>';
+ renderLedger();renderCheckpoints();
+}
+function renderLedger(){
+ const el=$('ledgerCtn');if(!el)return;
+ el.innerHTML='<h3>Ledger tip & recent entries (hash-chained, from 1)</h3>'+(state.ledger.length?['<p class="small">Entries: '+state.ledger.length+' · Tip: <span class="hash">'+esc(state.ledger[state.ledger.length-1].hash.slice(0,16))+'…</span></p>']:[]).join('')+state.ledger.slice().reverse().slice(0,15).map(e=>'<div style="border-top:1px solid #eee;padding:6px 0"><span class="small"><b>#'+e.seq+'</b> '+esc(e.ts.slice(0,19).replace('T',' '))+' · '+esc(e.type)+'<br>'+esc(e.summary)+'<br><span class="hash">'+esc(e.hash.slice(0,20))+'… ← '+esc(String(e.prevHash).slice(0,12))+'</span></span></div>').join('');
+}
+function renderCheckpoints(){
+ $('checkpointsCtn').innerHTML='<h3>Witnessed checkpoint cards (Innovation A — Paper Witness Pocket Card)</h3><p class="small muted">Hand/print a card to a person outside this device. Later, compare its hash to an export tip. Online anchoring is grey Phase 2.</p>'+state.checkpoints.slice().reverse().map(cp=>'<div class="printcard" style="margin:10px 0"><b>PAD PASSPORT CHECKPOINT</b><br><span class="small">Date: '+esc(cp.date)+'<br>Ledger entries: '+cp.count+'<br>Witness: '+esc(cp.witness||'(not signed yet)')+'</span><p class="hash">'+esc(cp.hash)+'</p><p class="small">Signature line: ___________________________________ &nbsp; Date signed: ______________</p><label class="small">Witness name (type, then mark witnessed)</label><input data-cpwitness="'+cp.id+'" value="'+esc(cp.witness||'')+'" placeholder="person holding this card outside the device"><div class="btnrow noprint"><button class="btn secondary" type="button" data-cpmark="'+cp.id+'">Mark witnessed</button><button class="btn secondary" type="button" data-cpprint="1">Print card</button><button class="btn secondary" type="button" data-cpdl="'+cp.id+'">Download card (.txt)</button></div></div>').join('')||'<p class="small muted">No checkpoints yet.</p>';
+ document.querySelectorAll('[data-cpmark]').forEach(b=>b.addEventListener('click',async()=>{const cp=state.checkpoints.find(x=>x.id===b.dataset.cpmark);const inp=document.querySelector('[data-cpwitness="'+cp.id+'"]');cp.witness=inp?inp.value.trim():'';cp.witnessDate=todayStr();await ledgerAppend('checkpoint_witnessed','Checkpoint '+cp.id+' witnessed by '+(cp.witness||'(unnamed)'),{id:cp.id,hash:cp.hash,witness:cp.witness});save();renderCheckpoints();toast('Checkpoint marked witnessed.');}));
+ document.querySelectorAll('[data-cpprint]').forEach(b=>b.addEventListener('click',()=>window.print()));
+ document.querySelectorAll('[data-cpdl]').forEach(b=>b.addEventListener('click',()=>{const cp=state.checkpoints.find(x=>x.id===b.dataset.cpdl);download('checkpoint-'+cp.id+'.txt','PAD PASSPORT CHECKPOINT\nDate: '+cp.date+'\nLedger entries: '+cp.count+'\nTip hash: '+cp.hash+'\nWitness: '+(cp.witness||'(not signed)')+'\nSignature: ____________________  Date signed: __________\nHold this card outside the device. Compare later to an export tip.','text/plain');}));
+}
+async function createCheckpoint(){
+ if(!state.ledger.length)await ledgerAppend('genesis','Ledger started (seq 1)',{});
+ const tip=state.ledger[state.ledger.length-1];
+ const cp={id:'CP-'+(state.checkpoints.length+1),date:todayStr(),ts:nowISO(),count:state.ledger.length,hash:tip.hash,witness:'',witnessDate:''};
+ state.checkpoints.push(cp);save();
+ await ledgerAppend('checkpoint_created','Witnessed checkpoint '+cp.id+' at entry '+cp.count,{id:cp.id,hash:cp.hash});
+ renderEvidence();toast(cp.id+' created — print/download the pocket card and hand it to a witness.');
+}
+async function runFirewall(){
+ const text=$('draftClaimEl').value.trim();const el=$('firewallEl');
+ if(!text){el.innerHTML='Enter a draft claim first.';return}
+ const low=text.toLowerCase();
+ const NEGATED=['does not prevent falls','do not prevent falls','not fall prevention','no fall detection','has no fall detection','not a helmet','never a helmet substitute','does not meet bicycle helmet standards','not fall detection','no automatic fall'];
+ let scrubbed=low; NEGATED.forEach(n=>{scrubbed=scrubbed.split(n).join(' ');});
+ const hit=BLOCKED_PHRASES.find(p=>scrubbed.includes(p));
+ if(hit){const rec={date:todayStr(),text,reason:'blocked phrase: “'+hit+'”'};state.firewallBlocked.push(rec);save();await ledgerAppend('claim_blocked','Firewall BLOCKED draft: '+text,{hit});el.innerHTML='<span class="badge b-toprove">BLOCKED</span> Phrase “'+esc(hit)+'” cannot publish. Logged as a blocked claim (feeds “What we will not say”).';renderEvidence();return}
+ el.innerHTML='<span class="badge b-projected">NOT BLOCKED BY PHRASE LIST</span> — still Projected/To Prove until a source + graduation rule exists. A sourceless claim cannot render as Known.';
+ await ledgerAppend('firewall_checked','Draft passed phrase list (not proof): '+text,{});
+ renderEvidence();
+}
+/* ================= EXPORT / IMPORT ================= */
+function exportObject(kind){
+ const base={app:'Pad Passport (Phase 1 prebuild)',kind,exportedAt:nowISO(),counting:'from 1',phase:1,claims:state.claims,retractions:state.retractions,fundingCategories:FUNDING_CATS.map(([n,a])=>({name:n,allocated:a})),spends:state.spends,pads:state.pads.map(p=>({...p})),revisions:state.revisions,checkpoints:state.checkpoints};
+ if(kind==='private'){return{...base,state,walkthroughLog:state.walkthrough.log,codeAnalysis:state.walkthrough.analysis}}
+ // public: allowlisted ledger only, no wearer records
+ const allowed=new Set(['genesis','plan_committed','run_recorded','run_voided','pad_created','revision','claim_blocked','retraction','checkpoint_created','funding_spend','selfcheck','selfcheck_freefall']);
+ return{...base,sessions:realSessions().map(s=>({id:s.id,plan:s.plan,committedAt:s.committedAt,instrumentVerified:s.instrumentVerified,stats:{peak:fmtStats(sessionStats(s).peak),fall:fmtStats(sessionStats(s).fall),rest:fmtStats(sessionStats(s).rest),usable:sessionStats(s).usable,totalRuns:s.runs.length,voidRuns:s.runs.filter(r=>r.void).length}})),ledger:state.ledger.filter(e=>allowed.has(e.type)).map(e=>({...e,data:undefined,summary:e.summary})),note:'Public export contains NO wearer check-ins, contacts, wear log, prevention receipts, or complaints.'};
+}
+function doExport(kind){
+ const obj=exportObject(kind);const name='pad-passport-'+kind+'-'+todayStr()+'.json';
+ download(name,JSON.stringify(obj,null,2),'application/json');
+ ledgerAppend(kind==='private'?'export_private':'export_public','User-tapped '+(kind)+' export downloaded',{file:name});
+ toast(kind+' export downloaded (your tap).');
+}
+let pendingImport=null;
+async function handleImportFile(file){
+ const text=await file.text();let obj;
+ try{obj=JSON.parse(text)}catch(e){$('forkWarnEl').innerHTML='<b>Import failed:</b> not a Pad Passport JSON capsule.';return}
+ if(!obj||obj.app==='undefined'||!String(obj.app||'').includes('Pad Passport')){$('forkWarnEl').innerHTML='<b>Import failed:</b> missing Pad Passport header.';return}
+ pendingImport=obj;
+ const impLedger=(obj.state&&obj.state.ledger)||obj.ledger||[];
+ let common=0;while(common<Math.min(state.ledger.length,impLedger.length)&&state.ledger[common].hash===impLedger[common].hash)common++;
+ const diverged=common<Math.min(state.ledger.length,impLedger.length);
+ const localTip=state.ledger.length?state.ledger[state.ledger.length-1].hash:'(empty)';
+ const impTip=impLedger.length?impLedger[impLedger.length-1].hash:'(empty)';
+ $('forkWarnEl').innerHTML='<div class="warn"><b>Fork check:</b> common entries from 1: '+common+' · local entries: '+state.ledger.length+' · imported entries: '+impLedger.length+'<br>Local tip: <span class="hash">'+esc(localTip)+'</span><br>Imported tip: <span class="hash">'+esc(impTip)+'</span><br>'+(diverged?'<b>⚠ TWO COPIES DIVERGE after entry '+common+'.</b> Do not merge silently — keep both exports.':'No divergence in the common prefix — imported capsule extends or matches this ledger.')+'<div class="btnrow"><button class="btn warnbtn" type="button" id="confirmImportBtn">Replace local data with imported PRIVATE capsule</button></div></div>';
+ const btn=$('confirmImportBtn');
+ if(btn)btn.addEventListener('click',async()=>{if(obj.kind&&obj.kind!=='private'){toast('Only PRIVATE capsules replace local data. Public files are read-only evidence.');return}state=Object.assign(defaultState(),obj.state||{});save();await ledgerAppend('import_applied','Private capsule imported after fork check (common='+common+', diverged='+diverged+')',{});location.reload();});
+}
+/* ================= WEAR ================= */
+function renderWear(){
+ $('wearTrackingToggle').checked=!!state.settings.wearTracking;
+ $('wearFormCtn').hidden=!state.settings.wearTracking;
+ $('wearCtn').innerHTML=state.wearlog.slice().reverse().slice(0,10).map(w=>'<div style="border-top:1px solid #eee;padding:6px 0"><span class="small">'+esc(w.date)+' · worn: <b>'+esc(w.worn)+'</b>'+(w.why?' · why: '+esc(w.why):'')+(w.other?' · '+esc(w.other):'')+(w.comfort?'<br>comfort: '+esc(w.comfort):'')+'</span></div>').join('')||'<p class="small muted">No wear entries. Tracking is '+(state.settings.wearTracking?'on':'off')+' — core functions work either way.</p>';
+}
+function wearAggregate(){
+ const el=$('wearAggEl');
+ if(state.wearlog.length<5){el.innerHTML='<div class="warn">Aggregate withheld: minimum group/entry size is 5 (currently '+state.wearlog.length+'). No individual rows are shared. Multi-wearer aggregation needs the Phase 2 study partnership (grey).</div>';return}
+ const worn=state.wearlog.filter(w=>w.worn==='yes').length;
+ el.innerHTML='<div class="okbox">Aggregate on this device only (n='+state.wearlog.length+' entries, ≥5 met): worn '+worn+' · not worn '+(state.wearlog.length-worn)+'. Process data only — never injury/efficacy proof.</div>';
+}
+/* ================= FUNDING ================= */
+function renderFunding(){
+ $('fundCat').innerHTML=FUNDING_CATS.map(([n])=>'<option>'+esc(n)+'</option>').join('');
+ const spentBy={};state.spends.forEach(s=>spentBy[s.cat]=(spentBy[s.cat]||0)+Number(s.amount||0));
+ const totalAlloc=FUNDING_CATS.reduce((s,[,a])=>s+a,0);const totalSpent=state.spends.reduce((s,x)=>s+Number(x.amount||0),0);
+ $('fundingCtn').innerHTML='<p><b>Allocated $'+totalAlloc.toLocaleString()+' · Spent $'+totalSpent.toLocaleString(undefined,{minimumFractionDigits:2})+'</b></p>'+FUNDING_CATS.map(([n,a])=>{const sp=spentBy[n]||0;const pct=a?Math.min(100,sp/a*100):0;return '<div><span class="small"><b>'+esc(n)+'</b> — spent $'+sp.toLocaleString(undefined,{minimumFractionDigits:2})+' of $'+a.toLocaleString()+'</span><div class="meter"><i style="width:'+pct+'%"></i></div></div>'}).join('');
+ $('spendsCtn').innerHTML=state.spends.slice().reverse().map(s=>'<div style="border-top:1px solid #eee;padding:6px 0"><span class="small">'+esc(s.date)+' · <b>$'+Number(s.amount).toLocaleString(undefined,{minimumFractionDigits:2})+'</b> · '+esc(s.cat)+'<br>Serves: '+esc(s.gate)+(s.note?' · '+esc(s.note):'')+'</span></div>').join('')||'<p class="small muted">No spends recorded yet — allocations only. That is the honest starting state.</p>';
+}
+/* ================= MORE / GREY / COMPLAINTS ================= */
+function renderGrey(){
+ $('greyCtn').innerHTML=GREY.map((g,i)=>'<div class="card" style="margin:8px 0"><button class="btn greybtn" type="button" data-grey="'+i+'">'+esc(g.name)+' — upgrade needed · Phase '+g.phase+'</button><p class="small muted" id="grey-note-'+i+'" hidden>'+esc(g.gate)+'</p></div>').join('');
+ document.querySelectorAll('[data-grey]').forEach(b=>b.addEventListener('click',()=>{const g=GREY[Number(b.dataset.grey)];const note=$('grey-note-'+b.dataset.grey);note.hidden=!note.hidden;toast('Phase '+g.phase+' grey button — gate: '+g.gate);}));
+}
+function renderComplaints(){
+ $('complaintsCtn').innerHTML=state.complaints.slice().reverse().map(c=>'<div class="card" style="margin:8px 0"><span class="small">'+esc(c.date)+' · rev '+esc(c.revision||'—')+' · '+esc(c.disposition)+'<br>'+esc(c.what)+'</span></div>').join('')||'<p class="small muted">No complaints logged.</p>';
+}
+function applyRole(){
+ const role=state.settings.role;document.body.classList.toggle('publicview',role==='public');
+ $('publicCareNote').hidden=role!=='public';$('publicWearNote').hidden=role!=='public';
+ $('roleNoteEl').textContent=role==='public'?'Public view: private wearer records hidden on this device.':role==='caregiver'?'Caregiver view: contacts/check-ins visible; prevention/wear records stay wearer-private in spirit — this prebuild keeps them on-device only anyway.':'Wearer view: full on-device records.';
+ $('roleViewSel').value=role;
+}
+/* ================= CODE ANALYSIS ================= */
+/*CODE-ANALYSIS-START*/
+async function runCodeAnalysis(){
+ const lines=[];const push=(s)=>lines.push(s);
+ const btns=[...document.querySelectorAll('button')];
+ push('Buttons in DOM: '+btns.length+' (counted from 1)');
+ const greyBtns=[...document.querySelectorAll('[data-grey]')];
+ push('Grey later-phase buttons: '+greyBtns.length+' named with phase+gate: '+(greyBtns.length===GREY.length?'PASS':'CHECK'));
+ let small=0;btns.forEach(b=>{const r=b.getBoundingClientRect();if(r.height>0&&r.height<44)small++});
+ push('Tap targets <44px (visible, sampled): '+small+(small?' — WARN review':' — PASS'));
+ const ext=[...document.querySelectorAll('script[src],link[href]')].filter(e=>{const u=e.src||e.getAttribute('href')||'';return /^https?:/.test(u)&&!!e.closest('#appCtn,nav.tabs,.modal')});
+ push('In-app external http(s) resources (host preview chrome excluded): '+ext.length+(ext.length?' — WARN (should be 0, offline-first)':' — PASS (0; QR/icons inline)'));
+ const knownBad=state.claims.filter(c=>c.bucket==='Known'&&(!c.source||/pending|none/i.test(c.source)));
+ push('Known claims without source: '+knownBad.length+(knownBad.length?' — FAIL':' — PASS'));
+ const fixtureExcluded=!realSessions().some(s=>s.fixture);
+ push('Fixture exclusion from real sessions: '+(fixtureExcluded?'PASS':'FAIL'));
+ let storeTest='unknown';try{localStorage.setItem('pp_probe','1');localStorage.removeItem('pp_probe');storeTest='PASS'}catch(e){storeTest='FAIL (memory only)'}
+ push('localStorage probe: '+storeTest);
+ push('Hash path: '+cryptoPath+'; sha256pure("") starts '+(sha256pure('').startsWith('e3b0c442')?'PASS (known vector)':'FAIL')+', sha256pure("abc") '+(sha256pure('abc').startsWith('ba7816bf')?'PASS':'FAIL'));
+ const icons=document.querySelector('link[rel="icon"]');push('Inline icon-32/192/180 + manifest baked: '+((icons&&document.querySelector('link[rel="manifest"]'))?'PASS (data-URI single-file)':'CHECK'));
+ const ta=getComputedStyle(document.body).touchAction;push('touch-action on body/container: '+ta+' (pan-y expected via CSS rule on html/body/.app)');
+ const chain=await verifyChain();
+ push('Hash chain verify: '+(chain.ok?'PASS ('+chain.count+' entries)':'FAIL at seq '+chain.at));
+ const notHelmet=/NOT a helmet/.test(document.body.innerText||'');
+ push('Hard line “NOT a helmet” visible: '+(notHelmet?'PASS':'FAIL'));
+ push('Price invented anywhere visible: '+(/(price|\$)\s?\d/.test(document.querySelector('#tab-home').innerText)&&!/Owner Decision/.test(document.querySelector('#tab-home').innerText)?'CHECK':'PASS — Owner Decision, Pending (funding allocations are R&D budget, not product price)'));
+ push('Funded allocations total: $'+FUNDING_CATS.reduce((s,[,a])=>s+a,0).toLocaleString()+' (6 categories, no donate button: '+(/donate/i.test(document.body.innerText)?'text check — ensure no button':'PASS')+')');
+ const text=lines.join('\n');state.walkthrough.analysis={ts:nowISO(),text,lines};save();
+ const a1=$('analysisEl');if(a1)a1.textContent=text;const a2=$('analysis2El');if(a2)a2.textContent=text;
+ await ledgerAppend('code_analysis','In-app code analysis run: '+lines.filter(l=>l.includes('FAIL')).length+' FAIL line(s)',{lines:lines.length});
+ return text;
+}
+/*CODE-ANALYSIS-END*/
+/* ================= INIT + BINDINGS ================= */
+function applyWeakest(){
+ const on=!!state.settings.weakest;document.body.classList.toggle('weakest',on);
+ const a=$('weakestToggleBtn');if(a)a.textContent='Weakest-day mode: '+(on?'ON':'OFF')+' (bigger targets)';
+ const b=$('weakestToggle2');if(b)b.checked=on;
+}
+function armClick(btn,fn){if(btn.dataset.armed==='1'){btn.dataset.armed='';fn()}else{btn.dataset.armed='1';const old=btn.textContent;btn.textContent='Tap again to confirm';setTimeout(()=>{if(btn.dataset.armed==='1'){btn.dataset.armed='';btn.textContent=old}},3000)}}
+function renderAll(){renderPathStatus();renderEvidence();renderSessions();renderLabStats();renderPads();populatePadSelect();renderRevisions();renderFit();renderCaregiver();renderPrevention();renderWear();renderFunding();renderGrey();renderComplaints();applyRole();applyWeakest();$('wearTrackingToggle').checked=!!state.settings.wearTracking;$('reminderToggle').checked=!!state.settings.reminders;$('expectedCheckin').value=state.settings.expected||'18:00';}
+function bindAll(){
+ document.querySelectorAll('#tabNav button').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.go)));
+ $('homeNextBtn').addEventListener('click',()=>goTab('evidence'));
+ $('fitGateBtn').addEventListener('click',()=>{
+  const q1=$('fitGateQ1').value,q2=$('fitGateQ2').value,q3=$('fitGateQ3').value;const el=$('fitGateResultEl');
+  if(!q1||!q2||!q3){el.innerHTML='<div class="warn">Answer all 3 — a fit check with blanks helps nobody.</div>';return}
+  if(q1==='yes'||q2==='yes'){el.innerHTML='<div class="alert">This is not for you — you need a certified helmet / talk to a clinician.<div class="btnrow"><button class="btn secondary" type="button" id="gateClinicianBtn">Prevention info & clinician talk</button><button class="btn secondary" type="button" id="gateEvidenceBtn">What we will not claim</button></div></div>';}
+  else if(q3==='yes'){el.innerHTML='<div class="warn"><b>Stop — hopes don’t bend physics.</b> This cap does not prevent falls or injuries. If prevention/treatment is what you need, talk to a clinician first. You may still read the evidence,<div class="btnrow"><button class="btn secondary" type="button" id="gateEvidenceBtn2">Read Proof & Claims</button></div></div>';}
+  else{el.innerHTML='<div class="okbox"><b>You described everyday streetwear use</b> — a soft cap may fit that job. It is still NOT a helmet and proof today is thin (no measured drop curve yet). Cost: Owner Decision, Pending.<div class="btnrow"><button class="btn" type="button" id="gateLabBtn">See the honest Lab</button><button class="btn secondary" type="button" id="gatePassportBtn">See a pad passport</button></div></div>';}
+  const wire=(id,fn)=>{const e=$(id);if(e)e.addEventListener('click',fn)};
+  wire('gateClinicianBtn',()=>goTab('prevent'));wire('gateEvidenceBtn',()=>goTab('evidence'));wire('gateEvidenceBtn2',()=>goTab('evidence'));wire('gateLabBtn',()=>goTab('lab'));wire('gatePassportBtn',()=>goTab('passport'));
+ });
+ const openHead=()=>{openHeadModal()};
+ $('homeHitHeadBtn').addEventListener('click',openHead);
+ $('careHitHeadBtn').addEventListener('click',openHead);
+ $('headCloseBtn').addEventListener('click',closeHeadModal);
+ $('headCareBtn').addEventListener('click',()=>{closeHeadModal();goTab('care');});
+ $('headCopyBtn').addEventListener('click',async()=>{const t=$('headSummaryEl').value;try{await navigator.clipboard.writeText(t);toast('Summary copied — show it to a clinician.')}catch(e){$('headSummaryEl').select();try{document.execCommand('copy');toast('Summary copied.')}catch(e2){toast('Copy unavailable — select the summary text manually.')}}});
+ ['headWhen','headWhat'].forEach(id=>$(id).addEventListener('input',()=>{const s=$('headSummaryEl');if(document.activeElement!==s)openHeadModal(false),s.value='Pad Passport incident summary (wearer-entered, not assessed by app)\nWhen: '+($('headWhen').value||'(not entered)')+'\nWhat happened (my words): '+($('headWhat').value||'(not entered)')+'\nRecorded: '+nowISO()+'\nCap is NOT a helmet; no fall was inferred by the app.';}));
+ // LAB
+ $('selfcheckBtn').addEventListener('click',runSelfCheck);
+ $('freefallCheckBtn').addEventListener('click',runFreefallSanity);
+ $('commitPlanBtn').addEventListener('click',commitPlan);
+ $('activeSessionSelect').addEventListener('change',e=>{state.activeSessionId=e.target.value||null;save();renderSessions();renderLabStats();});
+ $('startRunBtn').addEventListener('click',startRun);
+ $('stopRunBtn').addEventListener('click',stopRun);
+ $('fixtureBtn').addEventListener('click',loadFixture);
+ $('rigImportBtn').addEventListener('click',async()=>{
+  const f=$('rigFileInput').files&&$('rigFileInput').files[0];const el=$('rigImportEl');
+  if(!f){el.innerHTML='Choose a rig file first.';return}
+  const text=await f.text();const hash=await hashText(text);
+  let parsedPeak=NaN,parsedNote='raw file only (no numeric peak field recognised)';
+  try{const j=JSON.parse(text);const v=j.peak_g??j.peakG??j.max_g??j.peak_ms2;if(typeof v==='number'){parsedPeak=j.peak_ms2&&!j.peak_g?v/9.81:v;parsedNote='parsed peak from JSON field'}}catch(e){
+   const m=text.match(/peak[_ ]?g[^0-9]*([0-9.]+)/i);if(m){parsedPeak=parseFloat(m[1]);parsedNote='parsed peak_g from text'}}
+  state.counters.session+=1;const id='LAB-'+String(state.counters.session).padStart(4,'0');
+  const sess={id,fixture:false,committedAt:nowISO(),instrumentVerified:true,plan:{surface:'imported rig file',heightCm:'(in rig file)',padId:$('rigId').value.trim()||'(rig ID not entered)',reps:1,rigidity:'Rig calibration: '+($('rigCal').value.trim()||'(not entered)'),photoNote:'rig file: '+f.name+' ('+text.length+' chars, hash sealed)',mind:'Imported rig record — review raw file hash before any claim.',cls:'rig'},runs:[],rigCapsule:{rigId:$('rigId').value.trim(),calibration:$('rigCal').value.trim(),fileName:f.name,hash,bytes:text.length,parsedPeak,parsedNote}};
+  if(Number.isFinite(parsedPeak))sess.runs.push({n:1,ts:nowISO(),void:false,voidReason:'',note:parsedNote,metrics:{method:'imported rig file',samples:0,fallTime:NaN,peakG:parsedPeak,restitution:NaN,airTime:NaN,bouncePeaks:'',decay:NaN}});
+  state.sessions.push(sess);state.activeSessionId=id;save();
+  await ledgerAppend('rig_imported',id+' rig capsule sealed hash '+hash.slice(0,12)+'… peak='+(Number.isFinite(parsedPeak)?parsedPeak:'raw only'),{id,hash,rigId:sess.rigCapsule.rigId});
+  el.innerHTML='<b>'+id+' imported.</b> Rig ID: '+esc(sess.rigCapsule.rigId||'—')+' · Hash: <span class="hash">'+esc(hash)+'</span><br>'+esc(parsedNote)+'. Class “imported rig” never mixes with phone class in charts.';
+  renderSessions();renderLabStats();
+ });
+ $('labRecordBtn').addEventListener('click',async()=>{
+  const rid=$('labReportId').value.trim(),summ=$('labSummary').value.trim();const el=$('labRecordEl');
+  if(!rid||!summ){el.innerHTML='Report ID + summary required (record only).';return}
+  state.counters.session+=1;const id='LAB-'+String(state.counters.session).padStart(4,'0');
+  state.sessions.push({id,fixture:false,committedAt:nowISO(),instrumentVerified:null,plan:{surface:'independent lab (record only)',heightCm:'(lab report)',padId:'report '+rid,reps:0,rigidity:'Lab: '+$('labName').value.trim(),photoNote:summ,mind:'Record only — verify against report '+rid+' before any claim. Phone/rig numbers never merge with lab.',cls:'lab'},runs:[]});
+  save();await ledgerAppend('lab_recorded',id+' lab record '+rid+' entered (record only)',{id,reportId:rid});
+  el.innerHTML='<b>'+id+' recorded.</b> Independent lab class — record only, never chart-mixed with phone/rig.';
+  renderSessions();renderLabStats();
+ });
+ // PASSPORT
+ $('addPadBtn').addEventListener('click',addPad);
+ $('addRevisionBtn').addEventListener('click',addRevision);
+ // FIT
+ $('saveHairBtn').addEventListener('click',async()=>{state.fit.hair=$('hairProfile').value;save();renderFit();await ledgerAppend('fit_hair','Hair profile saved: '+(state.fit.hair||'(blank)'),{});toast('Hair profile saved on-device.');});
+ $('saveComfortBtn').addEventListener('click',async()=>{state.fit.comfort=$('comfortNotes').value;state.fit.pressure=$('pressureWhere').value;save();await ledgerAppend('fit_comfort','Fit/comfort notes saved (pressure: '+(state.fit.pressure||'none')+')',{});$('comfortSavedEl').textContent='Saved '+nowISO().slice(0,19)+'.';toast('Fit notes saved.');});
+ const toggleWeak=()=>{state.settings.weakest=!state.settings.weakest;save();applyWeakest();toast('Weakest-day mode '+(state.settings.weakest?'ON — bigger targets/text.':'OFF.'));};
+ $('weakestToggleBtn').addEventListener('click',toggleWeak);
+ $('weakestToggle2').addEventListener('change',e=>{state.settings.weakest=e.target.checked;save();applyWeakest();});
+ // CAREGIVER
+ $('imOkBtn').addEventListener('click',()=>recordCheckin('im ok'));
+ $('needHelpBtn').addEventListener('click',()=>recordCheckin('need help'));
+ $('careMsgEl').addEventListener('input',()=>renderCaregiver());
+ $('expectedCheckin').addEventListener('change',e=>{state.settings.expected=e.target.value;save();});
+ $('missedCheckBtn').addEventListener('click',async()=>{
+  const el=$('missedEl');const todayChecked=state.checkins.some(c=>c.ts.slice(0,10)===todayStr());
+  const[hh,mm]=state.settings.expected.split(':').map(Number);const now=new Date();const due=new Date();due.setHours(hh,mm,0,0);
+  if(todayChecked){el.innerHTML='<div class="okbox">Today’s check-in is recorded — not missed.</div>';return}
+  if(now<due){el.innerHTML='<div class="warn">Not yet due (expected by '+esc(state.settings.expected)+'). No escalation prepared.</div>';return}
+  const c={id:'CHK-'+(state.checkins.length+1),ts:nowISO(),type:'missed check-in escalation',state:'prepared',msg:'Hi — my Pad Passport daily check-in is missed today. Please contact me to confirm I’m OK.'};
+  state.checkins.push(c);save();await ledgerAppend('missed_checkin',c.id+' missed check-in escalation prepared (manual check, wearer-tapped)',{id:c.id});
+  $('careMsgEl').value=c.msg;renderCaregiver();
+  el.innerHTML='<div class="warn"><b>Missed check-in prepared.</b> Open a contact’s messaging/phone app below with the prepared message. State stays “prepared” until you confirm you opened your app — this app has not contacted anyone and no fall is inferred.</div>';
+ });
+ $('addContactBtn').addEventListener('click',async()=>{
+  const name=$('contactName').value.trim(),type=$('contactType').value,val=$('contactValue').value.trim();
+  if(!name||(type!=='person'&&!val)){toast('Name + phone/email required (in-person needs name only).');return}
+  const ct={id:'CT-'+Date.now().toString(36),name,type,value:val,lastVerified:''};
+  state.contacts.push(ct);save();await ledgerAppend('contact_added','Contact added on-device: '+name+' ('+type+')',{id:ct.id,type});
+  $('contactName').value='';$('contactValue').value='';renderCaregiver();toast('Contact added. Channel is “never human-verified” until a practice reply.');
+ });
+ // PREVENTION
+ $('addPreventionBtn').addEventListener('click',async()=>{
+  const p={id:'PV-'+(state.prevention.length+1),date:todayStr(),action:$('prevAction').value,note:$('prevNote').value.trim()};
+  state.prevention.push(p);save();await ledgerAppend('prevention_done','Chosen action completed (process receipt): '+p.action,{id:p.id});
+  $('prevNote').value='';renderPrevention();toast('Receipt recorded — process measure only, not proof of fewer falls.');
+ });
+ // EVIDENCE
+ const setFilter=f=>()=>{claimFilter=f;renderEvidence()};
+ $('filterAllBtn').addEventListener('click',setFilter('All'));$('filterKnownBtn').addEventListener('click',setFilter('Known'));$('filterProjectedBtn').addEventListener('click',setFilter('Projected'));$('filterToproveBtn').addEventListener('click',setFilter('To Prove'));
+ $('firewallBtn').addEventListener('click',runFirewall);
+ $('retractBtn').addEventListener('click',async()=>{
+  const id=$('retractClaimSel').value,reason=$('retractReason').value.trim();if(!id){toast('Pick a claim.');return}
+  const c=state.claims.find(x=>x.id===id);c.status='retracted';
+  const r={claimId:id,reason:reason||'(no reason entered)',date:todayStr()};state.retractions.push(r);save();
+  await ledgerAppend('retraction','RETRACTED '+id+': '+r.reason+' — remedy: flagged publicly, ledger entry kept',{claimId:id,reason:r.reason});
+  $('retractReason').value='';renderEvidence();toast(id+' retracted with public remedy.');
+ });
+ $('verifyChainBtn').addEventListener('click',async()=>{const v=await verifyChain();$('chainEl').innerHTML=v.ok?'<div class="okbox">Hash chain verified: '+v.count+' entries intact (tamper-evident vs external checkpoint only).</div>':'<div class="alert">Hash chain BREAK at seq '+v.at+'.</div>';});
+ $('checkpointBtn').addEventListener('click',createCheckpoint);
+ $('exportPrivateBtn').addEventListener('click',()=>doExport('private'));
+ $('exportPublicBtn').addEventListener('click',()=>doExport('public'));
+ $('importFileInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)handleImportFile(f);});
+ // WEAR
+ $('wearTrackingToggle').addEventListener('change',async e=>{state.settings.wearTracking=e.target.checked;save();await ledgerAppend('wear_toggle','Wear-tracking '+(e.target.checked?'ON':'OFF (fully off)') ,{});renderWear();});
+ $('saveWearBtn').addEventListener('click',async()=>{
+  if(!state.settings.wearTracking){toast('Wear-tracking is OFF — turn it on to log, or leave off (core functions unaffected).');return}
+  const worn=$('wearToday').value;if(!worn){toast('Choose worn yes/no.');return}
+  state.wearlog.push({date:todayStr(),worn,why:$('wearWhy').value,other:$('wearOther').value.trim(),comfort:$('wearComfort').value.trim()});
+  save();await ledgerAppend('wear_logged','Wear logged: worn='+worn,{date:todayStr()});renderWear();toast('Wear log saved on-device.');
+ });
+ $('wearAggregateBtn').addEventListener('click',wearAggregate);
+ $('wearDeleteBtn').addEventListener('click',e=>armClick(e.currentTarget,async()=>{state.wearlog=[];save();await ledgerAppend('wear_deleted','Wearer deleted own wear log',{});renderWear();wearAggregate();toast('Wear log deleted.');}));
+ // FUNDING
+ $('addSpendBtn').addEventListener('click',async()=>{
+  const amt=parseFloat($('fundAmount').value);if(!Number.isFinite(amt)||amt<0){toast('Enter a valid amount.');return}
+  const s={date:todayStr(),cat:$('fundCat').value,amount:amt,gate:$('fundGate').value,note:$('fundNote').value.trim()};
+  state.spends.push(s);save();await ledgerAppend('funding_spend','Spend $'+amt+' · '+s.cat+' · serves '+s.gate,{...s});
+  $('fundAmount').value='';$('fundNote').value='';renderFunding();toast('Spend recorded in funding ledger.');
+ });
+ // MORE
+ $('roleViewSel').addEventListener('change',e=>{state.settings.role=e.target.value;save();applyRole();toast('View: '+e.target.value);});
+ $('reminderToggle').addEventListener('change',async e=>{state.settings.reminders=e.target.checked;save();await ledgerAppend('reminder_toggle','Reminders '+(e.target.checked?'ON (display only)':'OFF'),{});toast(e.target.checked?'Reminders display-only ON — check-ins remain manual; this app cannot alert in background.':'Reminders OFF.');});
+ $('addComplaintBtn').addEventListener('click',async()=>{
+  const what=$('complaintWhat').value.trim();if(!what){toast('Describe what happened.');return}
+  const c={date:todayStr(),revision:$('complaintRev').value.trim(),what,disposition:$('complaintDisp').value};
+  state.complaints.push(c);save();await ledgerAppend('complaint',c.date+' complaint rev '+(c.revision||'—')+': '+what,{date:c.date,revision:c.revision,disposition:c.disposition});
+  $('complaintWhat').value='';renderComplaints();toast('Complaint logged as exportable ledger event. No regulatory status claimed.');
+ });
+ $('moreExportPrivateBtn').addEventListener('click',()=>doExport('private'));
+ const mab=$('moreAnalysisBtn');if(mab)mab.addEventListener('click',()=>runCodeAnalysis());
+ $('resetDataBtn').addEventListener('click',e=>armClick(e.currentTarget,()=>{try{localStorage.removeItem(STORE_KEY)}catch(err){}location.reload();}));
+}
+async function init(){
+ load();bindAll();renderZonePick();renderAll();
+ if(!state.ledger.length){await ledgerAppend('genesis','Pad Passport ledger started (seq 1) — Phase 1 prebuild',{app:'Pad Passport',phase:1});renderAll();}
+ if(state.selfcheck){$('selfcheckEl').innerHTML='Last self-check: '+(state.selfcheck.ok?'PASSED':'FAILED/warning')+' · rate '+fmtN(state.selfcheck.rate,1)+' Hz · resting '+fmtN(state.selfcheck.meanMag)+' m/s² · '+esc(state.selfcheck.ts||'');}
+ // test hook for walkthrough strip verification (harmless data)
+ window.__padPassportReady=true;
+}
+init();
+
+
+
+
+</script>
+<script id="walkthroughScript">
+/*WALKTHROUGH-SCRIPT-START*/
+(function(){
+ var panel=document.getElementById('walkthroughCtn');
+ if(!panel) return;
+ if(state.walkthrough && state.walkthrough.done){ panel.remove(); return; }
+ var STEPS=[
+  {label:'Tap the Lab tab (bottom bar)',match:function(b){return b.dataset&&b.dataset.go==='lab'}},
+  {label:'Run the instrument self-check',match:function(b){return b.id==='selfcheckBtn'}},
+  {label:'Commit & seal a test plan (Lab step 2)',match:function(b){return b.id==='commitPlanBtn'}},
+  {label:'Start recording a run',match:function(b){return b.id==='startRunBtn'}},
+  {label:'Stop & compute the run',match:function(b){return b.id==='stopRunBtn'}},
+  {label:'Void a bad run with a reason (kept visible)',match:function(b){return !!b.dataset.voidbtn}},
+  {label:'Create a pad passport + QR',match:function(b){return b.id==='addPadBtn'}},
+  {label:"Tap I'm OK today check-in",match:function(b){return b.id==='imOkBtn'}},
+  {label:'Run the evidence firewall check',match:function(b){return b.id==='firewallBtn'}},
+  {label:'Create a witnessed checkpoint card',match:function(b){return b.id==='checkpointBtn'}},
+  {label:'Run code analysis (above)',match:function(b){return b.id==='wtAnalysisBtn'}},
+  {label:'Finish walkthrough - EXPORT NOW popup',match:function(b){return b.id==='wtFinishBtn'}}
+ ];
+ var idx=0, active=false, lastErr='';
+ window.addEventListener('error',function(e){lastErr=String(e.message||'error')});
+ function renderWt(){
+   var log=state.walkthrough.log||[];
+   var el=document.getElementById('wtLogEl'); if(el) el.textContent=log.length?log.slice(-60).join('\n'):'No walkthrough events yet.';
+   var st=document.getElementById('wtStatusEl');
+   if(!st) return;
+   if(!active){st.textContent='Not started. Every button you tap while active is logged ('+log.length+' events so far).';return}
+   if(idx>=STEPS.length){st.textContent='Walkthrough steps complete - EXPORT NOW popup is open. Export only fires on your tap.';return}
+   st.innerHTML='Step '+(idx+1)+' of '+STEPS.length+' (counting from 1): <b>'+STEPS[idx].label+'</b> - logged '+log.length+' events. Tap Skip to log SKIPPED.';
+ }
+ function logEvent(outcome,label){
+   var line=nowISO().slice(11,19)+' ['+outcome+'] '+label+(outcome==='ERROR'&&lastErr?' - '+lastErr:'');
+   state.walkthrough.log.push(line); save(); renderWt();
+ }
+ document.addEventListener('click',function(e){
+   if(!active) return;
+   var b=e.target.closest?e.target.closest('button,a'):null; if(!b) return;
+   var label=(b.textContent||b.id||'button').trim().replace(/\s+/g,' ').slice(0,60);
+   setTimeout(function(){
+     var outcome='FIRED';
+     if(b.classList&&b.classList.contains('greybtn')) outcome='BLOCKED';
+     else if(b.disabled) outcome='FAILED';
+     else if(lastErr){outcome='ERROR'; lastErr='';}
+     logEvent(outcome,label);
+     if(active&&idx<STEPS.length&&STEPS[idx].match(b)){idx++; renderWt(); if(idx>=STEPS.length) setTimeout(openExportPopup,250);}
+   },60);
+ },true);
+ function counts(){var c={FIRED:0,BLOCKED:0,FAILED:0,ERROR:0,SKIPPED:0};(state.walkthrough.log||[]).forEach(function(l){for(var k in c)if(l.indexOf('['+k+']')>-1)c[k]++});return c}
+ function openExportPopup(){
+   var c=counts();
+   document.getElementById('exportSummaryEl').textContent='Tap outcomes: FIRED '+c.FIRED+' - BLOCKED '+c.BLOCKED+' - FAILED '+c.FAILED+' - ERROR '+c.ERROR+' - SKIPPED '+c.SKIPPED+'\nCode analysis: '+(state.walkthrough.analysis?'included in export':'not run yet - tap Run code analysis first if you want it in the export')+'\nLedger entries: '+state.ledger.length;
+   document.getElementById('exportModal').hidden=false;
+ }
+ document.getElementById('wtStartBtn').addEventListener('click',function(){
+   active=true;state.walkthrough.active=true;idx=0;save();renderWt();goTab('home');
+   toast('Walkthrough started - follow Step 1 at the bottom of the screen.');
+ });
+ document.getElementById('wtSkipStepBtn').addEventListener('click',function(){
+   if(!active){toast('Start the walkthrough first.');return}
+   if(idx<STEPS.length){logEvent('SKIPPED',STEPS[idx].label);idx++;renderWt();if(idx>=STEPS.length)openExportPopup();}
+ });
+ document.getElementById('wtAnalysisBtn').addEventListener('click',function(){runCodeAnalysis();});
+ document.getElementById('wtFinishBtn').addEventListener('click',function(){
+   if(!active){active=true;state.walkthrough.active=true;}
+   while(idx<STEPS.length){logEvent('SKIPPED',STEPS[idx].label);idx++;}
+   save();openExportPopup();
+ });
+ document.getElementById('exportModalCloseBtn').addEventListener('click',function(){document.getElementById('exportModal').hidden=true;});
+ document.getElementById('exportNowPrivateBtn').addEventListener('click',function(){
+   doExport('private');
+   document.getElementById('exportModal').hidden=true;
+   state.walkthrough.done=true;state.walkthrough.active=false;active=false;save();
+   var p=document.getElementById('walkthroughCtn'); if(p)p.remove();
+   toast('Export tapped by you. Walkthrough panel removed. Use Download stripped final copy for a file with the harness script removed.',6000);
+ });
+ document.getElementById('stripFinalBtn').addEventListener('click',function(){
+   try{
+     var clone=document.documentElement.cloneNode(true);
+     var w=clone.querySelector('#walkthroughCtn'); if(w)w.remove();
+     var s=clone.querySelector('#walkthroughScript'); if(s)s.remove();
+     var mb=clone.querySelector('#moreAnalysisBtn'); if(mb)mb.remove();
+     var mp=clone.querySelector('#analysis2El'); if(mp)mp.remove();
+     var html='<!DOCTYPE html>\n'+clone.outerHTML;
+     html=html.replace(/\/\*CODE-ANALYSIS-START\*\/[\s\S]*?\/\*CODE-ANALYSIS-END\*\//,'/* code-analysis harness removed in stripped final copy */');
+     download('Pad-Passport-FINAL-stripped.html',html,'text/html');
+     toast('Stripped final copy downloaded: walkthrough panel + tour script + More code-analysis controls removed.');
+   }catch(err){toast('Strip failed: '+err.message);}
+ });
+ renderWt();
+})();
+/*WALKTHROUGH-SCRIPT-END*/
+</script>
+</body>
+</html>

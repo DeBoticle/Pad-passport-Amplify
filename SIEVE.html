@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pad Passport — In-House Prebuild Sieve + Deconstruction</title>
+<meta name="theme-color" content="#f7f3ea">
+<link rel="icon" type="image/png" sizes="32x32" href="public/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
+<link rel="manifest" href="public/site.webmanifest">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         background:#f7f3ea; color:#26221a; line-height:1.55; touch-action:pan-y; }
+  main { max-width: 820px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.6rem; line-height:1.25; margin: .4em 0 .2em; }
+  h2 { font-size: 1.2rem; margin: 1.6em 0 .4em; border-bottom: 2px solid #d8cdb4; padding-bottom:.2em; }
+  .verdict { background:#fffdf6; border:2px solid #b98a1c; border-radius:12px; padding:14px 16px; margin:16px 0; }
+  .verdict strong.big { font-size:1.25rem; }
+  .score { display:flex; gap:12px; flex-wrap:wrap; margin:12px 0; }
+  .score div { background:#fffdf6; border:1px solid #d8cdb4; border-radius:10px; padding:10px 14px; }
+  .score b { font-size:1.3rem; display:block; }
+  table { width:100%; border-collapse:collapse; background:#fffdf6; font-size:.95rem; }
+  th, td { border:1px solid #ddd2ba; padding:8px; text-align:left; vertical-align:top; }
+  th { background:#efe6d0; }
+  .flag { color:#8a5a00; font-weight:600; }
+  .ok { color:#1e6b2e; font-weight:600; }
+  code { background:#efe6d0; padding:1px 5px; border-radius:4px; }
+  footer { margin-top:32px; font-size:.9rem; color:#5c5546; border-top:1px solid #d8cdb4; padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Pad Passport — In-House Prebuild Sieve + Deconstruction</h1>
+<p>December 17, 2026. Process, in the owner's words: take the in-house
+prebuild, fix it, deconstruct it in an orderly fashion, then reprompt
+according to the deconstruction. The prebuild was private and never
+published — it is not the entry. It exists so the prompt could be
+proven before the Amplify build. This page is that sieve.</p>
+
+<div class="verdict">
+  <strong class="big">Verdict: REAL — WITH FLAGS</strong>
+  <p>The strongest in-house first draft in this pipeline's record: it
+  boots, every button fires, claims stay honest, exports separate
+  cleanly. The flags were fixable and are listed below, with how the
+  Amplify reconstruction fixed them. Nothing here was entry-ready
+  as-is — a single-file prebuild is not an Amplify build — and no
+  phone verdict existed yet. A test harness is not a phone.</p>
+</div>
+
+<div class="score">
+  <div><b>93/93</b>buttons FIRED</div>
+  <div><b>0</b>errors on click-through</div>
+  <div><b>0</b>page errors on boot</div>
+  <div><b>0</b>external resources / startup network</div>
+</div>
+
+<h2>Browser-parse verification (proven)</h2>
+<ul>
+  <li>3 script blocks extracted; each passes a syntax check. No
+  script-closing tag hiding inside JS strings.</li>
+  <li>Booted at a <code>file://</code> origin in a DOM harness:
+  0 page errors, <strong>93/93 buttons FIRED, 0 ERROR</strong> on
+  full click-through.</li>
+  <li>Zero external sources — no CDN, no startup network.
+  Offline-first is real, not claimed. Page scrolls on a phone layout
+  (<code>touch-action: pan-y</code>).</li>
+  <li>Light theme, large inputs, no tap targets under 44px in the
+  sampled code analysis.</li>
+</ul>
+
+<h2>Claim audit (proven clean, two nits)</h2>
+<ul>
+  <li>"Not a helmet / not fall prevention / not fall detection / no
+  measured drop curve yet" on the first screen and in the first claim
+  card.</li>
+  <li>Price: "Owner Decision, Pending." No invented price, efficacy,
+  certification, insurance, or HSA/FSA claim anywhere.</li>
+  <li>Receipt language correct: never "sent / delivered / alerted" —
+  prepared → handed to OS → human replied (wearer-confirmed).</li>
+  <li>No risk score or low-risk label — explicitly refused in the UI.</li>
+  <li>Built-in blocked-phrases firewall (17 phrases) scans every new
+  claim before it can be saved.</li>
+  <li>9 seed claims: 3 Known (sourced), 3 Projected (pending bench
+  data / trials), 3 To Prove. Buckets never blended.</li>
+  <li><span class="flag">Nit 1:</span> one claim's review date was
+  already past at birth and would render expired immediately.</li>
+  <li><span class="flag">Nit 2:</span> the hard-line text contains
+  blocked phrases in negated form ("does not prevent falls"); the
+  firewall needed an explicit whitelist for negated hard-line
+  wording.</li>
+</ul>
+
+<h2>Module deconstruction</h2>
+<table>
+<tr><th>#</th><th>Module</th><th>State</th><th>Evidence</th></tr>
+<tr><td>1</td><td>Cold-buyer gate</td><td class="ok">PRESENT-REAL</td><td>30-second card, is/is-not, proof today, price pending, not-for-you exit</td></tr>
+<tr><td>2</td><td>Drop-test lab</td><td class="ok">PRESENT-REAL</td><td>Sensor limits printed, instrument self-check honestly labeled, commit-before-measure plan sealed in ledger, void-don't-delete, noise verdict, fixture data labeled</td></tr>
+<tr><td>3</td><td>Pad passport</td><td class="ok">PRESENT-REAL</td><td>Pad-set ID, revision, candidate material label, coverage map, replacement rule labeled unknown</td></tr>
+<tr><td>4</td><td>Fit + dexterity</td><td class="ok">PRESENT-REAL</td><td>Hair profiles, retention-dial check, 5-move self-check, big targets, weakest-day setting</td></tr>
+<tr><td>5</td><td>Caregiver circle</td><td class="ok">PRESENT-REAL</td><td>Manual check-in, honest receipt states, last-verified date, head-strike handoff screen, no detection claim</td></tr>
+<tr><td>6</td><td>Prevention actions</td><td class="flag">PRESENT-FLAGGED</td><td>Sourced, dated cards, no risk score; citations needed verification against real sources in the Amplify build</td></tr>
+<tr><td>7</td><td>Evidence firewall + ledger</td><td class="ok">PRESENT-REAL</td><td>Claim cards with bucket/source/review/graduation, hash-chained ledger, witnessed checkpoints, retractions, complaint log</td></tr>
+<tr><td>8</td><td>Protection-in-practice log</td><td class="ok">PRESENT-REAL</td><td>Worn / why-not / comfort, real entry in export, deletable</td></tr>
+<tr><td>9</td><td>Funding unlocks ledger</td><td class="ok">PRESENT-REAL</td><td>Allocation categories published in the open, spends tracked, no donate button</td></tr>
+<tr><td>—</td><td>Grey buttons</td><td class="ok">PRESENT-REAL</td><td>All 10 later-phase buttons named + "upgrade needed" + gate text; none simulated</td></tr>
+<tr><td>—</td><td>First-run walkthrough + code analysis</td><td class="ok">PRESENT-REAL</td><td>EXPORT NOW flow, user-tap export only; removal after test/export owed in the final build</td></tr>
+<tr><td>—</td><td>Innovations</td><td class="ok">PRESENT-REAL</td><td>Paper Witness Pocket Card; feelable coverage map (tappable zones by touch / screen reader). Both gated, no new claims</td></tr>
+</table>
+<p>Nothing stub-faked or missing in Phase 1 scope. Business and
+pricing features correctly absent entirely.</p>
+
+<h2>Export findings (proven)</h2>
+<ul>
+  <li>Public exports contain claims, pads, sessions, ledger, and
+  checkpoints, with an explicit no-wearer-data note. Leak scan: no
+  contacts, check-ins, wear log, or complaints. Separation is real.</li>
+  <li>Private exports carry full state; the ledger is hash-chained
+  and counted from 1.</li>
+  <li>Fixture sessions are labeled, instrument-unverified state is
+  labeled, and single-run stats are labeled illustrative.</li>
+</ul>
+
+<h2>Flags found — and how the reconstruction fixed them</h2>
+<table>
+<tr><th>Flag</th><th>Fix in the Amplify reconstruction</th></tr>
+<tr><td>Expired claim review date</td><td>Review date moved to a future date (2027-03-17)</td></tr>
+<tr><td>Firewall vs. negated hard lines</td><td>Negated hard-line phrases scrubbed before the scan (whitelist)</td></tr>
+<tr><td>Prevention citations unverified</td><td>Citations verified against real sources; one falls-prevention URL path corrected</td></tr>
+<tr><td>Icons baked as data-URIs</td><td>Real PNG icon files (512 / 192 / 180 / 32) + web manifest shipped</td></tr>
+<tr><td>Emoji in the heading</td><td>Removed; real icon and branding treatment instead</td></tr>
+<tr><td>Single-file constraints</td><td>Amplify-native static structure; offline-first core kept</td></tr>
+</table>
+
+<h2>Keep / fix / drop harvest</h2>
+<ul>
+  <li><strong>Keep:</strong> cold-buyer copy structure, blocked-phrase
+  firewall, honest receipt states, commit-before-measure +
+  void-don't-delete flow, claim-card schema, export separation,
+  grey-button pattern, both innovations, walkthrough/analysis
+  shape.</li>
+  <li><strong>Fix:</strong> claim review date, firewall negation
+  whitelist, icon files, citations.</li>
+  <li><strong>Drop:</strong> emoji header, data-URI manifest,
+  single-file constraints that Amplify hosting makes unnecessary.</li>
+</ul>
+
+<h2>Still owed, stated plainly</h2>
+<ul>
+  <li>Phone verdict on a real device — a test harness is not a
+  phone.</li>
+  <li>Pad materials are not in hand yet; sourcing them is a gate
+  before one cast pad, one drop rig, and one measured curve.</li>
+  <li>No measured drop curve exists yet; no efficacy claim is
+  made.</li>
+  <li>Price, buyer, and ask are owner decisions, still pending.</li>
+</ul>
+
+<footer>Pad Passport — Falling Stars by Cave Labs. Not a helmet. No
+fall detection. No measured drop curve yet. Proof beats
+promises.</footer>
+</main>
+</body>
+</html>

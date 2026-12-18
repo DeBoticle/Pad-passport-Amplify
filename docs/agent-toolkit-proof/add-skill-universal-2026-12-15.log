@@ -1,0 +1,11 @@
+# Agent Toolkit proof (universal) — 2026-12-15T19:42:15+00:00
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent universal
+
+aws: [ERROR]: An error occurred (ParamValidation): No supported AI coding agents found.
+exit=252
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": []
+}
+
+exit=0

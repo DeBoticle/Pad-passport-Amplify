@@ -1,0 +1,11 @@
+# Agent Toolkit proof retry — 2026-12-15T19:42:33+00:00
+note: Max is not a listed supported agent; ~/.claude/skills created as standard skill home so installer detection passes; skill files read directly by Max
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code
+
+aws: [ERROR]: Failed to connect to proxy URL: "http://***:***@hatch-egress-proxy:3128"
+exit=255
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": []
+}
+

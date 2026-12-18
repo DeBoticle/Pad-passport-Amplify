@@ -1,0 +1,10 @@
+# Agent Toolkit proof (claude-code target) — 2026-12-15T19:42:27+00:00
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code
+
+aws: [ERROR]: An error occurred (ParamValidation): No supported AI coding agents found.
+exit=252
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": []
+}
+

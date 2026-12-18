@@ -1,0 +1,1 @@
+{"name":"pad-passport","version":"1.0.0","private":true,"description":"Pad Passport — Falling Stars by Cave Labs. Not a helmet.","scripts":{"build":"echo static app - nothing to build","verify":"node verify/boot-test.js"}}

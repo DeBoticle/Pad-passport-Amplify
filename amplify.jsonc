@@ -1,0 +1,12 @@
+{
+  // Pad Passport — static-only Amplify Gen 3 app (honest: no backend;
+  // all data on-device by design, module 5 zero-account local vault).
+  // Backend block intentionally absent. Add only on owner decision.
+  "name": "pad-passport",
+  "deploy": {
+    "install": "echo no dependencies - static app",
+    "build": "echo static - public/ ships as-is",
+    "output_directory": "public"
+  },
+  "env": { "preview": {}, "production": {} }
+}
