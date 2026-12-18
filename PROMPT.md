@@ -1,17 +1,17 @@
 # PAD PASSPORT — AMPLIFY BUILD REPROMPT (DRAFT, Dec 17, 2026)
-Status: DRAFT from prebuild deconstruction. Dennis locks prompt
+Status: DRAFT from preproduction deconstruction. Dennis locks prompt
 v2/reprompt before any build executes. Nothing here authorizes a
 deploy, account, or spend.
 
 ## Source of truth
 Spec: pad-passport-app-build-prompt-v2-2026-12-14.md (all rules,
 9 modules, grey list, standing build laws carry over unchanged).
-Prebuild evidence: SIEVE-DECONSTRUCTION-2026-12-17.md — verdict
+Preproduction evidence: SIEVE-DECONSTRUCTION-2026-12-17.md — verdict
 REAL — WITH FLAGS, 93/93 buttons fired, claims honest, exports
 separate. The Amplify build is prompted from this deconstruction,
-not copied from the prebuild file.
+not copied from the preproduction file.
 
-## Keep exactly (proven in prebuild)
+## Keep exactly (proven in preproduction)
 - Cold-buyer gate copy structure: is / is-not (not a helmet, not
   fall prevention, not fall detection), proof today incl. "no
   measured drop curve yet", price "Owner Decision, Pending",
@@ -20,7 +20,7 @@ not copied from the prebuild file.
   To Prove, never blended; claim cards with bucket, source/test
   ID, date, review date, graduation rule.
 - BLOCKED_PHRASES firewall on claim entry (17 phrases from
-  prebuild) + anti-hype "What we will not say" list.
+  preproduction) + anti-hype "What we will not say" list.
 - Drop-test lab: printed sensor limits (~60 Hz, clipping, peak-g
   never headline), instrument self-check with honest
   "instrument not verified" label, commit-before-measure sealed
@@ -40,8 +40,8 @@ not copied from the prebuild file.
 - Funding ledger: $3,000 / $3,500 / $2,500 / $4,000 / $1,000 /
   $1,000 = $15,000, spends linked to proof gates, no donate button.
 
-## Fix (prebuild flags)
-1. Claim review dates must be future-dated at seed (prebuild C4
+## Fix (preproduction flags)
+1. Claim review dates must be future-dated at seed (preproduction C4
    shipped expired 2026-06-17).
 2. Firewall whitelist for negated hard-line wording ("does not
    prevent falls", "no fall detection") so the hard line itself

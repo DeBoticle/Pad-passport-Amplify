@@ -28,14 +28,14 @@ measured curve.
    in-house to test the prompt. It was never published and is not the
    entry; it exists so the prompt could be proven before the real
    build.
-5. **Deconstruction** — the prebuild was sieved: booted like a phone
+5. **Deconstruction** — the preproduction was sieved: booted like a phone
    browser, every button clicked, claims audited, exports leak-checked.
    Verdict: **REAL — WITH FLAGS, 93/93 buttons FIRED, 0 errors.**
    See `SIEVE.html` for the full report.
 6. **Reprompt from the deconstruction** — the Amplify build prompt
    (`PROMPT.md`) was written from what the deconstruction proved:
    keep exactly what was real, fix the flags, drop what hosting makes
-   unnecessary. The entry was not copied from the prebuild file.
+   unnecessary. The entry was not copied from the preproduction file.
 7. **Amplify reconstruction** — this repository: the app rebuilt from
    the reprompt, hosted on AWS Amplify as a static app, preview
    verified live before any production deploy.
